@@ -140,6 +140,7 @@ code { font-size: .9em; background: rgba(0,0,0,.06); padding: 0 4px; border-radi
 .notice::before { content: 'i'; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 13px/20px Georgia, serif; text-align: center; margin-top: 1px; }
 .chip-good { background: #E7F6E9; border-color: #B9E3BE; color: #1f7a2a; }
 .chip-quiet { background: transparent; border-style: dashed; color: var(--gray); cursor: help; }
+.chip-alt { background: #E6F1F8; border-color: #9CC6E2; color: #005A8F; }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .notes.warn { color: #8a4b00; background: #FFF6D6; border-radius: 4px; padding: 8px 10px; }
 

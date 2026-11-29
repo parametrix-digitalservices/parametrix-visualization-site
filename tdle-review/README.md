@@ -51,6 +51,16 @@ Full cuts can stream from Vimeo, so there's no size limit and reviewers see full
 - Reviewers can pick 1080p or 4K in Vimeo's gear menu if it doesn't step up on its own.
 - A file in `media/full/` still works too, as long as it's under ~95 MB.
 
+### Alternative versions of a draft
+
+To compare two versions of the same draft (e.g. a different lens), add the second entry with `alternativeTo` set to the first one's `id`. It appears beside the original, not under "Earlier full cuts", with an "Alternative" badge and its own notes:
+
+```js
+{ id: "full-draft-1-24mm", alternativeTo: "full-draft-1", title: "Full cut — 24 mm lens", version: "Draft 1", src: "https://vimeo.com/…", label: "", notes: "" }
+```
+
+Set `label` to change the badge text (e.g. `"24 mm lens"`). You can also give the original a `label` to name its own version.
+
 **Reviewer notice:** the wording above the clips and on the badges is in `config.js` (`clipNotice`, `clipBadge`, `fullCutBadge`). Set any of them to `""` to hide it.
 
 ```

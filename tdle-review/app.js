@@ -382,14 +382,22 @@
     $('#intro').textContent = C.intro || '';
     $('#mode-banner').hidden = REMOTE;
 
-    // full cuts: newest first; the latest gets the spotlight, earlier ones fold away
-    FULL.forEach(function (f, i) {
-      var card = buildVideoCard(f, 'full', i);
-      if (i === 0) $('#full-latest').append(card);
-      else $('#full-older-list').append(card);
-    });
-    $('#full-older').hidden = FULL.length < 2;
-    $('#full-older-count').textContent = String(FULL.length - 1);
+    // full cuts: newest first. The latest draft gets the spotlight, together with any alternative
+    // versions of it (entries with alternativeTo); earlier drafts fold away below.
+    var groupOf = function (f) { return f.alternativeTo || f.id; };
+    var spot = FULL.length ? groupOf(FULL[0]) : null;
+    var current = FULL.filter(function (f) { return groupOf(f) === spot; });
+    var earlier = FULL.filter(function (f) { return groupOf(f) !== spot; });
+    fullHasEarlier = earlier.length > 0;
+    current.forEach(function (f, i) { $('#full-latest').append(buildVideoCard(f, 'full', i, { latest: true })); });
+    earlier.forEach(function (f, i) { $('#full-older-list').append(buildVideoCard(f, 'full', i, { latest: false })); });
+    $('#full-older').hidden = !earlier.length;
+    $('#full-older-count').textContent = String(earlier.length);
+    if (current.length > 1) {
+      $('#full-alt-note').textContent = 'This draft comes in ' + current.length + ' versions: ' +
+        current.map(function (f) { return f.title || 'Full cut'; }).join(' and ') + '. Watch each one and leave notes on the version you mean.';
+      $('#full-alt-note').hidden = false;
+    }
     if (!FULL.length) $('#fullcut').hidden = true;
 
     if (C.clipNotice) { $('#clip-notice').textContent = C.clipNotice; $('#clip-notice').hidden = false; }
@@ -454,9 +462,10 @@
   }
 
   // A video with notes beside it — used for both the clips and the full cuts.
-  function buildVideoCard(cfg, kind, i) {
+  var fullHasEarlier = false;
+  function buildVideoCard(cfg, kind, i, opts) {
     var isFull = kind === 'full';
-    var v = { kind: kind, cfg: cfg, num: isFull ? '' : pad(i + 1), media: null, failed: false, latest: isFull && i === 0 };
+    var v = { kind: kind, cfg: cfg, num: isFull ? '' : pad(i + 1), media: null, failed: false, latest: isFull && (opts ? !!opts.latest : i === 0) };
     views.push(v); byId[cfg.id] = v;
     v.durEl = h('span');
     var title = isFull ? (cfg.title || 'Full cut') : cfg.title;
@@ -467,7 +476,8 @@
           h('h3', { text: title }),
           h('div', { class: 'meta' },
             cfg.version ? h('span', { class: 'chip chip-dark', text: cfg.version }) : null,
-            v.latest && FULL.length > 1 ? h('span', { class: 'chip chip-red', text: 'Latest' }) : null,
+            v.latest && fullHasEarlier ? h('span', { class: 'chip chip-red', text: 'Latest' }) : null,
+            isFull && (cfg.alternativeTo || cfg.label) ? h('span', { class: 'chip chip-alt', text: cfg.label || 'Alternative' }) : null,
             isFull && C.fullCutBadge ? h('span', { class: 'chip chip-good', text: C.fullCutBadge }) : null,
             !isFull && C.clipBadge && cfg.src ? h('span', { class: 'chip chip-quiet', title: C.clipNotice || '', text: C.clipBadge }) : null,
             cfg.updated ? h('span', { text: 'Updated ' + fmtDate(cfg.updated) }) : null,
@@ -742,8 +752,11 @@
     views.forEach(function (v) {
       if (v.kind === 'full' && !v.latest) return;
       v.tocCount = h('span', { class: v.kind === 'music' ? 'avg' : 'c zero' });
-      entries.push({ list: v.kind === 'full' ? to : v.kind === 'clip' ? tc : tm, href: v.kind === 'full' ? '#fullcut' : '#' + anchorOf(v),
-        n: v.kind === 'full' ? '▶' : v.num, t: v.kind === 'full' ? 'Full cut' : v.cfg.title, count: v.tocCount, view: v });
+      var firstFull = v.kind === 'full' && !entries.some(function (e) { return e.view && e.view.kind === 'full'; });
+      entries.push({ list: v.kind === 'full' ? to : v.kind === 'clip' ? tc : tm, href: firstFull ? '#fullcut' : '#' + anchorOf(v),
+        n: v.kind === 'full' ? '▶' : v.num,
+        t: v.kind === 'full' ? (firstFull ? 'Full cut' : (v.cfg.label || v.cfg.title || 'Alternative')) : v.cfg.title,
+        count: v.tocCount, view: v });
     });
     entries.forEach(function (en) {
       var a = h('a', { href: en.href }, h('span', { class: 'n', text: en.n }), h('span', { class: 't', text: en.t }), en.count || null);
@@ -1034,7 +1047,7 @@
     var clips = views.filter(function (x) { return x.kind === 'clip' && playable(x) && !x.vimeo; });
     aud.options = [];
     views.filter(function (x) { return x.kind === 'full' && playable(x); }).forEach(function (f) {
-      aud.options.push({ label: 'Full cut · ' + (f.cfg.version || f.cfg.title) + ' (its own sound muted)', seq: [f], start: 0, single: true });
+      aud.options.push({ label: titleOf(f) + ' (its own sound muted)', seq: [f], start: 0, single: true });
     });
     clips.forEach(function (c, i) { aud.options.push({ label: 'Clip ' + c.num + ' · ' + c.cfg.title, seq: clips, start: i, single: false }); });
     var sel = $('#aud-start');
