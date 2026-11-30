@@ -47,7 +47,7 @@ window.REVIEW_CONFIG = {
      - poster:  optional still image (e.g. media/stills/01.jpg). Used as the storyboard frame and the player cover. */
   clips: [
     { id: "opener",        title: "Opener",                                version: "Draft 1", updated: "2026-11-23", src: "media/clips/01-opener.mp4",        frameAt: "", poster: "", notes: "" },
-    { id: "map",           title: "Corridor map",                          version: "Draft 1", updated: "2026-11-23", src: "media/clips/02-map.mp4",           frameAt: "", poster: "", notes: "" },
+    { id: "map",           title: "Corridor map",                          version: "Draft 2", updated: "2026-11-30", src: "media/clips/TDLE_Map_Full.mp4",           frameAt: "15", poster: "", notes: "" },
     { id: "fw-fife",       title: "Federal Way to Fife",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251172427", frameAt: "", poster: "media/stills/fw-fife.jpg", notes: "" },
     { id: "fife-td",       title: "Fife to Tacoma Dome",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251173189", frameAt: "", poster: "media/stills/fife-td.jpg", notes: "" },
     { id: "closing",       title: "Closing",                               version: "Draft 1", updated: "2026-11-23", src: "media/clips/TDLE_EndCard_001.mp4",  frameAt: "", poster: "", notes: "" }
