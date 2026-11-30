@@ -1029,12 +1029,12 @@
       if (live() && !pic.paused && drift() > 0.3) sync();
     });
     pic.addEventListener('ended', function () {
-      if (!live() || pic.isVimeo) return;
+      if (!live()) return;
+      // carry on into the next clip (file or Vimeo), with the music where that clip sits in the cut
       if (!aud.single && $('#aud-continue').checked && aud.idx < aud.seq.length - 1) {
         aud.idx++;
         aud.offset = offsetBefore(aud.seq[aud.idx]);
-        pic.src = aud.seq[aud.idx].cfg.src;
-        pic.play().catch(function () {});
+        showPicture(aud.seq[aud.idx], true);
       }
     });
   }
@@ -1044,7 +1044,7 @@
     aud.track = v;
     aud.audio.src = v.cfg.src;
     var playable = function (x) { return x.media && !x.failed; };
-    var clips = views.filter(function (x) { return x.kind === 'clip' && playable(x) && !x.vimeo; });
+    var clips = views.filter(function (x) { return x.kind === 'clip' && playable(x); });
     aud.options = [];
     views.filter(function (x) { return x.kind === 'full' && playable(x); }).forEach(function (f) {
       aud.options.push({ label: titleOf(f) + ' (its own sound muted)', seq: [f], start: 0, single: true });
@@ -1077,11 +1077,16 @@
     aud.offset = o.single ? 0 : offsetBefore(o.seq[o.start]);
     aud.audio.pause();
     try { var ad = aud.audio.duration; aud.audio.currentTime = ad > 0 && isFinite(ad) ? aud.offset % ad : aud.offset; } catch (e) {}
+    showPicture(o.seq[o.start], autoplay);
+  }
+
+  // Put a clip or cut on screen in the audition window: the file player, or a muted Vimeo player.
+  function showPicture(view, autoplay) {
+    var vid = $('#aud-video');
     if (aud.vimeoPic) { aud.vimeoPic.destroy(); aud.vimeoPic = null; }
-    var first = o.seq[o.start];
-    if (first.vimeo) {
+    if (view.vimeo) {
       vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true;
-      var vp = aud.vimeoPic = new VimeoMedia(parseVimeo(first.cfg.src), { muted: true, title: 'Picture only (muted)' });
+      var vp = aud.vimeoPic = new VimeoMedia(parseVimeo(view.cfg.src), { muted: true, title: 'Picture only (muted)' });
       vid.parentNode.appendChild(vp.el);
       aud.pic = vp;
       bindPicture(vp);
@@ -1089,7 +1094,7 @@
     } else {
       vid.hidden = false;
       aud.pic = vid;
-      vid.src = first.cfg.src;
+      vid.src = view.cfg.src;
       if (autoplay) vid.play().catch(function () {});
     }
   }
