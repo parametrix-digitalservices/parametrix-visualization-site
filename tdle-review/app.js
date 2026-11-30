@@ -20,7 +20,7 @@
 
   var state = {
     name: '', pw: '', items: [], busy: false, lastSync: 0,
-    sort: store.get('sort') || 'timecode',
+    sort: store.get('noteSort') || 'newest',
     showOlder: store.get('older') !== '0',
     playThrough: store.get('playthrough') === '1'
   };
@@ -411,7 +411,7 @@
     document.querySelectorAll('.seg [data-sort]').forEach(function (b) {
       b.classList.toggle('on', b.dataset.sort === state.sort);
       b.addEventListener('click', function () {
-        state.sort = b.dataset.sort; store.set('sort', state.sort);
+        state.sort = b.dataset.sort; store.set('noteSort', state.sort);
         document.querySelectorAll('.seg [data-sort]').forEach(function (x) { x.classList.toggle('on', x.dataset.sort === state.sort); });
         renderAll();
       });
