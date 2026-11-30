@@ -478,8 +478,8 @@
             cfg.version ? h('span', { class: 'chip chip-dark', text: cfg.version }) : null,
             v.latest && fullHasEarlier ? h('span', { class: 'chip chip-red', text: 'Latest' }) : null,
             isFull && (cfg.alternativeTo || cfg.label) ? h('span', { class: 'chip chip-alt', text: cfg.label || 'Alternative' }) : null,
-            isFull && C.fullCutBadge ? h('span', { class: 'chip chip-good', text: C.fullCutBadge }) : null,
-            !isFull && C.clipBadge && cfg.src ? h('span', { class: 'chip chip-quiet', title: C.clipNotice || '', text: C.clipBadge }) : null,
+            (isFull || parseVimeo(cfg.src)) && C.fullCutBadge ? h('span', { class: 'chip chip-good', text: C.fullCutBadge }) : null,
+            !isFull && !parseVimeo(cfg.src) && C.clipBadge && cfg.src ? h('span', { class: 'chip chip-quiet', title: C.clipNotice || '', text: C.clipBadge }) : null,
             cfg.updated ? h('span', { text: 'Updated ' + fmtDate(cfg.updated) }) : null,
             isFull && cfg.music ? h('span', { text: 'Music: ' + cfg.music }) : null,
             v.durEl)),
@@ -1031,8 +1031,8 @@
     pic.addEventListener('ended', function () {
       if (!live() || pic.isVimeo) return;
       if (!aud.single && $('#aud-continue').checked && aud.idx < aud.seq.length - 1) {
-        aud.offset += pic.duration || 0;
         aud.idx++;
+        aud.offset = offsetBefore(aud.seq[aud.idx]);
         pic.src = aud.seq[aud.idx].cfg.src;
         pic.play().catch(function () {});
       }
@@ -1059,18 +1059,22 @@
     $('#aud-close').focus();
   }
 
+  // Where a clip starts in the finished cut: the length of every clip before it.
+  function offsetBefore(clip) {
+    var t = 0;
+    for (var j = 0; j < views.length && views[j] !== clip; j++) {
+      if (views[j].kind === 'clip' && views[j].duration && !views[j].failed) t += views[j].duration;
+    }
+    return t;
+  }
+
   function startAudition(k, autoplay) {
     var vid = $('#aud-video'), o = aud.options[k];
     if (!o) return;
     aud.seq = o.seq; aud.idx = o.start; aud.single = o.single;
     $('#aud-continue-wrap').hidden = o.single;
     // the music starts where this picture would sit in the finished cut
-    aud.offset = 0;
-    if (!o.single) {
-      for (var j = 0; j < views.length && views[j] !== o.seq[o.start]; j++) {
-        if (views[j].kind === 'clip' && views[j].duration && !views[j].failed) aud.offset += views[j].duration;
-      }
-    }
+    aud.offset = o.single ? 0 : offsetBefore(o.seq[o.start]);
     aud.audio.pause();
     try { var ad = aud.audio.duration; aud.audio.currentTime = ad > 0 && isFinite(ad) ? aud.offset % ad : aud.offset; } catch (e) {}
     if (aud.vimeoPic) { aud.vimeoPic.destroy(); aud.vimeoPic = null; }

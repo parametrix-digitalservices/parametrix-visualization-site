@@ -7,7 +7,7 @@ window.REVIEW_CONFIG = {
   subtitle: "Sound Transit · Tacoma Dome Link Extension",
   draftLabel: "Draft 1 · November 2026",
   /* Shown to reviewers above the clips, and as a tooltip on each clip's badge. Set to "" to hide. */
-  clipNotice: "These clips are heavily compressed so they load quickly. Use them to check timing, framing and content. The full cut shows the final picture quality.",
+  clipNotice: "Clips marked “Compressed preview” are heavily compressed so they load quickly. Use them to check timing, framing and content. Clips marked “Full quality” and the full cut show the final picture quality.",
   clipBadge: "Compressed preview",
   fullCutBadge: "Full quality",
 
@@ -48,10 +48,8 @@ window.REVIEW_CONFIG = {
   clips: [
     { id: "opener",        title: "Opener",                                version: "Draft 1", updated: "2026-11-23", src: "media/clips/01-opener.mp4",        frameAt: "", poster: "", notes: "" },
     { id: "map",           title: "Corridor map",                          version: "Draft 1", updated: "2026-11-23", src: "media/clips/02-map.mp4",           frameAt: "", poster: "", notes: "" },
-    { id: "start-sfw",     title: "Project start to South Federal Way",    version: "Draft 2", updated: "2026-11-25", src: "media/clips/Clip_1_002.mp4",  frameAt: "", poster: "", notes: "" },
-    { id: "sfw-fife",      title: "South Federal Way to Fife",             version: "Draft 1", updated: "2026-11-25",           src: "media/clips/Clip_2_001.mp4",                                  frameAt: "", poster: "", notes: "" },
-    { id: "fife-portland", title: "Fife to Portland Avenue",               version: "Draft 1", updated: "2026-11-25",           src: "media/clips/Clip_3_001.mp4",                                  frameAt: "", poster: "", notes: "" },
-    { id: "portland-dome", title: "Portland Avenue to Tacoma Dome",        version: "Draft 1", updated: "2026-11-25",           src: "media/clips/Clip_4_001.mp4",                                  frameAt: "", poster: "", notes: "" },
+    { id: "fw-fife",       title: "Federal Way to Fife",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251172427", frameAt: "", poster: "media/stills/fw-fife.jpg", notes: "" },
+    { id: "fife-td",       title: "Fife to Tacoma Dome",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251173189", frameAt: "", poster: "media/stills/fife-td.jpg", notes: "" },
     { id: "closing",       title: "Closing",                               version: "Draft 1", updated: "2026-11-23", src: "media/clips/TDLE_EndCard_001.mp4",  frameAt: "", poster: "", notes: "" }
   ],
 
