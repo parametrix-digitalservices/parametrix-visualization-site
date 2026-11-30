@@ -33,10 +33,10 @@ window.REVIEW_CONFIG = {
      - label: optional badge text, e.g. "24 mm lens". Alternatives get "Alternative" if this is blank.
      - music: which track is on this cut, shown under the title (optional). */
   fullCuts: [
+    { id: "full-draft-2", title: "Full cut", version: "Draft 2", updated: "2026-11-29", src: "https://vimeo.com/1250910670", music: "", poster: "", label: "24 mm lens",
+      notes: "Second full draft, with a 24 mm lens." },
     { id: "full-draft-1", title: "Full cut", version: "Draft 1", updated: "2026-11-25", src: "https://vimeo.com/1250173443/0c3ccd4fb0", music: "", poster: "",
-      notes: "First full draft, with no audio yet. To hear it with music, use “Try with the video” under any track in the Music section." },
-    { id: "full-draft-1-24mm", alternativeTo: "full-draft-1", title: "Full cut — 24 mm lens", version: "Draft 1", updated: "2026-11-28", src: "https://vimeo.com/1250910670/c9031e2f88", music: "", poster: "", label: "",
-      notes: "Alternative version of Draft 1 with a 24 mm lens." }
+      notes: "First full draft, with no audio yet. To hear it with music, use “Try with the video” under any track in the Music section." }
   ],
 
   /* CLIPS — in running order. These also make up the storyboard.
