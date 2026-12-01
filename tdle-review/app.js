@@ -401,7 +401,11 @@
     if (!FULL.length) $('#fullcut').hidden = true;
 
     if (C.clipNotice) { $('#clip-notice').textContent = C.clipNotice; $('#clip-notice').hidden = false; }
-    CLIPS.forEach(function (c, i) { $('#clip-list').append(buildVideoCard(c, 'clip', i)); });
+    var cutNo = 0, bonusNo = 0;
+    CLIPS.forEach(function (c, i) {
+      var num = c.bonus ? 'B' + (++bonusNo) : pad(++cutNo);
+      $('#clip-list').append(buildVideoCard(c, 'clip', i, { num: num }));
+    });
     MUSIC.forEach(function (m, i) { $('#music-list').append(buildTrack(m, i)); });
     if (!MUSIC.length) $('#music').hidden = true;
     buildStoryboard();
@@ -465,7 +469,7 @@
   var fullHasEarlier = false;
   function buildVideoCard(cfg, kind, i, opts) {
     var isFull = kind === 'full';
-    var v = { kind: kind, cfg: cfg, num: isFull ? '' : pad(i + 1), media: null, failed: false, latest: isFull && (opts ? !!opts.latest : i === 0) };
+    var v = { kind: kind, cfg: cfg, num: isFull ? '' : ((opts && opts.num) || pad(i + 1)), media: null, failed: false, latest: isFull && (opts && 'latest' in opts ? !!opts.latest : i === 0), bonus: !isFull && !!cfg.bonus };
     views.push(v); byId[cfg.id] = v;
     v.durEl = h('span');
     var title = isFull ? (cfg.title || 'Full cut') : cfg.title;
@@ -478,6 +482,7 @@
             cfg.version ? h('span', { class: 'chip chip-dark', text: cfg.version }) : null,
             v.latest && fullHasEarlier ? h('span', { class: 'chip chip-red', text: 'Latest' }) : null,
             isFull && (cfg.alternativeTo || cfg.label) ? h('span', { class: 'chip chip-alt', text: cfg.label || 'Alternative' }) : null,
+            !isFull && cfg.bonus ? h('span', { class: 'chip chip-alt', title: 'Extra footage, not part of the cut', text: 'Bonus' }) : null,
             (isFull || parseVimeo(cfg.src)) && C.fullCutBadge ? h('span', { class: 'chip chip-good', text: C.fullCutBadge }) : null,
             !isFull && !parseVimeo(cfg.src) && C.clipBadge && cfg.src ? h('span', { class: 'chip chip-quiet', title: C.clipNotice || '', text: C.clipBadge }) : null,
             cfg.updated ? h('span', { text: 'Updated ' + fmtDate(cfg.updated) }) : null,
@@ -647,9 +652,9 @@
     clipViews().forEach(function (v) {
       v.sbFrame = h('div', { class: 'sb-frame' }, h('span', { class: 'sb-wait', text: v.cfg.src ? 'Loading frame…' : 'Not posted yet' }));
       v.sbMeta = h('div', { class: 'sb-meta' });
-      var a = h('a', { class: 'sb-card' + (v.cfg.src ? '' : ' sb-empty'), href: '#' + anchorOf(v), title: 'Go to clip ' + v.num },
+      var a = h('a', { class: 'sb-card' + (v.cfg.src ? '' : ' sb-empty') + (v.bonus ? ' sb-bonus' : ''), href: '#' + anchorOf(v), title: 'Go to clip ' + v.num },
         v.sbFrame,
-        h('div', { class: 'sb-cap' }, h('span', { class: 'sb-num', text: v.num }), h('span', { class: 'sb-title', text: v.cfg.title })),
+        h('div', { class: 'sb-cap' }, h('span', { class: 'sb-num', text: v.num }), h('span', { class: 'sb-title', text: v.cfg.title }), v.bonus ? h('span', { class: 'chip chip-alt sb-tag', text: 'Bonus' }) : null),
         v.sbMeta);
       a.addEventListener('click', function (e) { e.preventDefault(); goToClip(v); });
       grid.append(a);
@@ -720,10 +725,11 @@
   function renderStoryboardMeta() {
     var cv = clipViews();
     if (!cv.length || !cv[0].sbMeta) return;
-    var total = 0, posted = 0;
+    var total = 0, posted = 0, cut = 0, bonus = 0;
     cv.forEach(function (v) {
-      if (v.cfg.src && !v.failed) posted++;
-      if (v.duration && !v.failed) total += v.duration;
+      if (v.bonus) bonus++; else cut++;
+      if (!v.bonus && v.cfg.src && !v.failed) posted++;
+      if (!v.bonus && v.duration && !v.failed) total += v.duration;
       var n = commentsFor(v).length;
       var bits = [];
       if (!v.cfg.src) bits.push('Not posted yet');
@@ -733,7 +739,8 @@
       bits.push(n === 1 ? '1 note' : n + ' notes');
       v.sbMeta.textContent = bits.join(' · ');
     });
-    $('#sb-summary').textContent = cv.length + ' clips · ' + posted + ' posted' + (total ? ' · ' + fmtTime(total) + ' running time so far' : '');
+    $('#sb-summary').textContent = cut + ' clips · ' + posted + ' posted' + (total ? ' · ' + fmtTime(total) + ' running time so far' : '') +
+      (bonus ? ' · plus ' + bonus + ' bonus clip' + (bonus > 1 ? 's' : '') : '');
   }
 
   function goToClip(v) {
@@ -935,6 +942,7 @@
     var i = views.indexOf(v);
     for (var j = i + 1; j < views.length; j++) {
       var n = views[j];
+      if (n.kind === 'clip' && n.bonus) return;
       if (n.kind === 'clip' && n.media && !n.failed) {
         n.media.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
         n.media.currentTime = 0;
@@ -1044,12 +1052,15 @@
     aud.track = v;
     aud.audio.src = v.cfg.src;
     var playable = function (x) { return x.media && !x.failed; };
-    var clips = views.filter(function (x) { return x.kind === 'clip' && playable(x); });
+    var clips = views.filter(function (x) { return x.kind === 'clip' && playable(x) && !x.bonus; });
     aud.options = [];
     views.filter(function (x) { return x.kind === 'full' && playable(x); }).forEach(function (f) {
       aud.options.push({ label: titleOf(f) + ' (its own sound muted)', seq: [f], start: 0, single: true });
     });
     clips.forEach(function (c, i) { aud.options.push({ label: 'Clip ' + c.num + ' · ' + c.cfg.title, seq: clips, start: i, single: false }); });
+    views.filter(function (x) { return x.kind === 'clip' && playable(x) && x.bonus; }).forEach(function (c) {
+      aud.options.push({ label: 'Bonus ' + c.num + ' · ' + c.cfg.title, seq: [c], start: 0, single: true });
+    });
     var sel = $('#aud-start');
     sel.replaceChildren();
     aud.options.forEach(function (o, i) { sel.append(h('option', { value: String(i), text: o.label })); });
@@ -1063,7 +1074,7 @@
   function offsetBefore(clip) {
     var t = 0;
     for (var j = 0; j < views.length && views[j] !== clip; j++) {
-      if (views[j].kind === 'clip' && views[j].duration && !views[j].failed) t += views[j].duration;
+      if (views[j].kind === 'clip' && !views[j].bonus && views[j].duration && !views[j].failed) t += views[j].duration;
     }
     return t;
   }

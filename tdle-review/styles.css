@@ -124,6 +124,9 @@ code { font-size: .9em; background: rgba(0,0,0,.06); padding: 0 4px; border-radi
 .sb-num { font-family: var(--font-head); color: var(--red); font-size: 16px; }
 .sb-title { font-weight: 600; line-height: 1.25; }
 .sb-meta { padding: 2px 12px 12px 36px; font-size: 12px; color: var(--gray); }
+.sb-tag { margin-left: auto; align-self: center; }
+.sb-bonus .sb-cap { border-top-color: var(--blue); }
+.sb-bonus .sb-num { color: var(--blue); }
 
 /* Full cut */
 .older { margin-top: 8px; }

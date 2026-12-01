@@ -44,13 +44,16 @@ window.REVIEW_CONFIG = {
      - version: bump it ("Draft 2") when you replace the file; notes on older versions get flagged.
      - src:     path in this folder (media/clips/...) or a full https URL to an .mp4. Blank = "not posted yet".
      - frameAt: seconds into the clip for its storyboard frame. Blank = the middle of the clip.
-     - poster:  optional still image (e.g. media/stills/01.jpg). Used as the storyboard frame and the player cover. */
+     - poster:  optional still image (e.g. media/stills/01.jpg). Used as the storyboard frame and the player cover.
+     - bonus:   true for extra footage that isn't part of the cut. Numbered B1, B2…, marked "Bonus", left out of
+                the running time, back-to-back playback and the cut's music timing. */
   clips: [
     { id: "opener",        title: "Opener",                                version: "Draft 1", updated: "2026-11-23", src: "media/clips/01-opener.mp4",        frameAt: "", poster: "", notes: "" },
     { id: "map",           title: "Corridor map",                          version: "Draft 2", updated: "2026-11-30", src: "media/clips/TDLE_Map_Full.mp4",           frameAt: "15", poster: "", notes: "" },
     { id: "fw-fife",       title: "Federal Way to Fife",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251172427", frameAt: "", poster: "media/stills/fw-fife.jpg", notes: "" },
     { id: "fife-td",       title: "Fife to Tacoma Dome",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251173189", frameAt: "", poster: "media/stills/fife-td.jpg", notes: "" },
-    { id: "closing",       title: "Closing",                               version: "Draft 1", updated: "2026-11-23", src: "media/clips/TDLE_EndCard_001.mp4",  frameAt: "", poster: "", notes: "" }
+    { id: "closing",       title: "Closing",                               version: "Draft 1", updated: "2026-11-23", src: "media/clips/TDLE_EndCard_001.mp4",  frameAt: "", poster: "", notes: "" },
+    { id: "bonus-train-river", bonus: true, title: "Inside view from train over Puyallup River", version: "Draft 1", updated: "2026-12-01", src: "media/clips/in-train-over-river_001.mp4", frameAt: "29", poster: "", notes: "" }
   ],
 
   /* MUSIC — options to compare. Same rules for id/src. "tags" is free text (mood, tempo, library). */
