@@ -711,7 +711,7 @@
           try { ctx.drawImage(vid, (c.width - w) / 2, (c.height - hh) / 2, w, hh); } catch (e) { return finish(false); }
           c.setAttribute('role', 'img');
           c.setAttribute('aria-label', 'Clip ' + v.num + ' frame at ' + fmtTime(v.frameAt));
-          v.sbFrame.replaceChildren(c, h('span', { class: 'sb-tc', text: fmtTime(v.frameAt) }));
+          v.sbFrame.replaceChildren(c, h('span', { class: 'sb-tc', title: 'Thumbnail taken at ' + fmtTime(v.frameAt), text: fmtTime(v.frameAt) }));
           // reuse the grab as the clip's cover image, so the player doesn't open on a black first frame
           if (v.media && !v.cfg.poster) { try { v.media.poster = c.toDataURL('image/jpeg', 0.85); } catch (e) {} }
           finish(true);
@@ -749,7 +749,8 @@
     history.replaceState(null, '', '#' + anchorOf(v));
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     card.classList.remove('card-flash'); void card.offsetWidth; card.classList.add('card-flash');
-    if (v.media && !v.failed && v.frameAt != null) { v.media.currentTime = v.frameAt; v.media.pause(); }
+    // open the clip ready to play from the start (the storyboard frame is only its thumbnail)
+    if (v.media && !v.failed) { v.media.pause(); v.media.currentTime = 0; }
   }
 
   function buildToc() {
