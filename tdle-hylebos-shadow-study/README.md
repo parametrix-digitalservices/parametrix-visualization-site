@@ -53,13 +53,15 @@ Renders cover all 24 hours. The page shows only the hours when the sun is at lea
 | Autumnal equinox · Sep 22 | 8 AM – 6 PM PDT | 11 | 6:57 AM / 7:07 PM |
 | Winter solstice · Dec 21 | 9 AM – 3 PM PST | 7 | 7:54 AM / 4:22 PM |
 
-The summer solstice renders confirm the cut-off: 9 PM (sun 0.4° up) is black, while 6 AM (5.8°) and 8 PM (9.2°) are dim but show sunlight on the ground.
+The summer solstice renders (Shadow Study 4 and 5) confirm the cut-off: 9 PM (sun 0.4° up) is black, while 6 AM (5.8°) and 8 PM (9.2°) are dim but show sunlight on the treetops.
+
+The summer solstice frames posted now are from **Shadow Study 5** (Pre-Final Preferred Alt). File names carry the study number so a browser never shows a cached frame from an earlier study.
 
 ### Times in file names
 
 The page reads the time from each file name, so frames can be named however the render comes out, as long as the time is in there. All of these read correctly:
 
-`Hylebos_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
+`Hylebos_Study5_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
 
 - When a name has more than one number that looks like a time (a date, say), the **last** one wins, and one written with AM/PM wins over a 24-hour one.
 - A trailing frame number from the render queue (`….0000.jpg`) is ignored.
@@ -78,4 +80,4 @@ A day with no frames shows "not posted" on its button. A time that has a No Rail
 
 ## Repo size
 
-The summer solstice is 30 frames and about 29 MB. All four days come to 88 frames, roughly 85 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.
+The summer solstice is 30 frames and about 28 MB. All four days come to 88 frames, roughly 85 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.
