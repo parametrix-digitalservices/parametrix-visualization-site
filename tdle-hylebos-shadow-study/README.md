@@ -33,8 +33,8 @@ tdle-hylebos-shadow-study/
 
 ## Posting frames
 
-1. Export each frame as **JPG** (browsers can't show EXR or TIFF). About **2560 px wide at quality 85** keeps each frame under 1 MB. Both conditions should be the same size and framing so the switch lines up.
-2. Copy them into the matching `frames/<day>/<no-rail or with-rail>/` folder.
+1. Export each frame as **JPG** (browsers can't show EXR or TIFF, and the 4K PNGs from After Effects are about 20 MB each). About **2560 px wide at quality 85** keeps each frame near 1 MB. Both conditions should be the same size and framing so the switch lines up.
+2. Copy only the **daylight** frames into the matching `frames/<day>/<no-rail or with-rail>/` folder (see the hours below). Night frames would be hidden anyway, but they'd still add to the repository.
 3. In this folder, run:
    ```
    powershell -ExecutionPolicy Bypass -File .\update-frames.ps1
@@ -42,11 +42,24 @@ tdle-hylebos-shadow-study/
    It lists how many frames it found per folder and rewrites `frames.js`.
 4. Commit and push. Pages updates in a minute or two.
 
+### Daylight hours
+
+Renders cover all 24 hours. The page shows only the hours when the sun is at least 5° above the horizon at Hylebos Creek, because frames lower than that come out black. These hours are set as `from` and `to` on each day in `config.js`:
+
+| Day | Shown | Frames | Sunrise / sunset |
+|---|---|---|---|
+| Vernal equinox · Mar 20 | 8 AM – 6 PM PDT | 11 | 7:12 AM / 7:23 PM |
+| Summer solstice · Jun 21 | 6 AM – 8 PM PDT | 15 | 5:14 AM / 9:10 PM |
+| Autumnal equinox · Sep 22 | 8 AM – 6 PM PDT | 11 | 6:57 AM / 7:07 PM |
+| Winter solstice · Dec 21 | 9 AM – 3 PM PST | 7 | 7:54 AM / 4:22 PM |
+
+The summer solstice renders confirm the cut-off: 9 PM (sun 0.4° up) is black, while 6 AM (5.8°) and 8 PM (9.2°) are dim but show sunlight on the ground.
+
 ### Times in file names
 
 The page reads the time from each file name, so frames can be named however the render comes out, as long as the time is in there. All of these read correctly:
 
-`Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
+`Hylebos_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
 
 - When a name has more than one number that looks like a time (a date, say), the **last** one wins, and one written with AM/PM wins over a 24-hour one.
 - A trailing frame number from the render queue (`….0000.jpg`) is ignored.
@@ -65,4 +78,4 @@ A day with no frames shows "not posted" on its button. A time that has a No Rail
 
 ## Repo size
 
-Four days × two conditions × about 12 hourly frames is roughly 100 files. At under 1 MB each that's about 100 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.
+The summer solstice is 30 frames and about 29 MB. All four days come to 88 frames, roughly 85 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.

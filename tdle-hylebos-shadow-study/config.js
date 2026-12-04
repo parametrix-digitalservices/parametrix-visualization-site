@@ -10,12 +10,15 @@ window.SHADOW_CONFIG = {
   intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Pick a day, step through the hours, and switch between No Rail and With Rail to see the shadow the guideway adds.",
 
   /* Days, in the order the buttons appear. "id" is the folder name under frames/.
-     tz: optional time zone label shown after the time (e.g. "PDT"). Leave "" to hide. */
+     tz:       optional time zone label shown after the time (e.g. "PDT"). Leave "" to hide.
+     from, to: daylight window. Frames outside it are left off the page, so the full 24-hour render can be
+               posted. Set to the hours when the sun is at least 5 degrees up at Hylebos Creek; below that the
+               renders are effectively night. Leave both "" to show every frame. */
   days: [
-    { id: "vernal-equinox",   name: "Vernal equinox",   date: "Mar 20", tz: "" },
-    { id: "summer-solstice",  name: "Summer solstice",  date: "Jun 21", tz: "" },
-    { id: "autumnal-equinox", name: "Autumnal equinox", date: "Sep 22", tz: "" },
-    { id: "winter-solstice",  name: "Winter solstice",  date: "Dec 21", tz: "" }
+    { id: "vernal-equinox",   name: "Vernal equinox",   date: "Mar 20", tz: "PDT", from: "08:00", to: "18:00" },
+    { id: "summer-solstice",  name: "Summer solstice",  date: "Jun 21", tz: "PDT", from: "06:00", to: "20:00" },
+    { id: "autumnal-equinox", name: "Autumnal equinox", date: "Sep 22", tz: "PDT", from: "08:00", to: "18:00" },
+    { id: "winter-solstice",  name: "Winter solstice",  date: "Dec 21", tz: "PST", from: "09:00", to: "15:00" }
   ],
   defaultDay: "summer-solstice",
 

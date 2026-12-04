@@ -101,6 +101,10 @@
         f[pair[0]] = { url: frameUrl(dayId, pair[1], file), file: file };
       });
     });
+    var day = DAY[dayId] || {}, lo = day.from ? parseClock(day.from) : null, hi = day.to ? parseClock(day.to) : null;
+    out = out.filter(function (f) {
+      return f.min == null || ((lo == null || f.min >= lo) && (hi == null || f.min <= hi));
+    });
     out.sort(function (a, b) {
       return ((a.min == null) - (b.min == null)) || ((a.min || 0) - (b.min || 0)) || (a.order - b.order);
     });
@@ -111,7 +115,7 @@
     return out;
   }
   var FRAMES = {}, DAY = {};
-  DAYS.forEach(function (d) { FRAMES[d.id] = buildDay(d.id); DAY[d.id] = d; });
+  DAYS.forEach(function (d) { DAY[d.id] = d; FRAMES[d.id] = buildDay(d.id); });
 
   /* ---------- image cache / preloading ---------- */
   var cache = {};
