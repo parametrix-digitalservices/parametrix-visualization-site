@@ -11,10 +11,10 @@ Viewers can:
 | **Day buttons** | Vernal equinox, summer solstice (the default), autumnal equinox, winter solstice. Switching days keeps the same time when that day has it. |
 | **Time slider** | Steps through the frames. The time shown is read from each file name. Play runs through the day; ← → step one frame. |
 | **No Rail / With Rail switch** | Flips between the two conditions at the same time of day (or press R). |
-| **Swipe compare** | Shows both at once with a divider to drag (or press S). |
+| **Swipe compare** | Shows both at once with a divider to drag (or press S). The page opens in this view; click the switch or press S for the full-frame flip. |
 | **Full screen** | For meetings (or press F). |
 
-The address bar keeps the current view (`#day=winter-solstice&t=1500&rail=with-rail`), so a copied link opens on that exact frame.
+The address bar keeps the current view (`#day=winter-solstice&t=1500&rail=with-rail&swipe=0`), so a copied link opens on that exact frame.
 
 ## Folder layout
 
@@ -74,7 +74,7 @@ A day with no frames shows "not posted" on its button. A time that has a No Rail
 
 - **`timeFormat`**: `"12h"` (2:00 PM) or `"24h"` (14:00).
 - **`tz`** on each day: optional label after the time, e.g. `"PDT"` for the summer and equinox days and `"PST"` for the winter solstice.
-- **`defaultDay`**, **`defaultCondition`**: what the page opens on.
+- **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (swipe compare is on by default).
 - **`playSeconds`**: how long each frame stays up during Play.
 - **`passwordHash`**: blank means no password. To reuse the TDLE review page's password, copy its `passwordHash` from `../tdle-review/config.js` and leave `passwordSalt` as `"tdle-review:"`. Like the review page, it's a courtesy lock: the repository is public, so the frames themselves can be browsed on github.com.
 

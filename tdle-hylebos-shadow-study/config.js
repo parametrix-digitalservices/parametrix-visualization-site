@@ -29,6 +29,9 @@ window.SHADOW_CONFIG = {
   },
   defaultCondition: "no-rail",
 
+  /* Open in swipe compare (No Rail left, With Rail right, drag the divider). false opens on the No Rail / With Rail switch. */
+  defaultSwipe: true,
+
   /* How times are shown: "12h" (2:00 PM) or "24h" (14:00). */
   timeFormat: "12h",
 

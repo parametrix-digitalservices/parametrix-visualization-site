@@ -366,7 +366,7 @@
     var f = frame(), q = 'day=' + state.day;
     if (f && f.min != null) q += '&t=' + hhmm(f.min);
     q += '&rail=' + (state.on ? ON.id : OFF.id);
-    if (state.swipe) q += '&swipe=1';
+    q += '&swipe=' + (state.swipe ? 1 : 0);
     try { history.replaceState(null, '', '#' + q); } catch (e) {}
   }
   function readHash() {
@@ -417,7 +417,7 @@
     var q = readHash();
     var day = DAY[q.day] ? q.day : DAY[C.defaultDay] ? C.defaultDay : (DAYS[0] && DAYS[0].id);
     state.on = q.rail ? q.rail === ON.id : C.defaultCondition === ON.id;
-    state.swipe = q.swipe === '1';
+    state.swipe = q.swipe ? q.swipe === '1' : !!C.defaultSwipe;
     var startMin = q.t ? parseClock(q.t) : 12 * 60;
     state.day = day;
     state.idx = nearestIdx(list(), startMin);
