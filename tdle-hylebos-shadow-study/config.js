@@ -7,9 +7,17 @@ window.SHADOW_CONFIG = {
   subtitle: "Sound Transit · Tacoma Dome Link Extension",
 
   /* One or two sentences shown under the viewer. Set to "" to hide. */
-  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Pick a day, step through the hours, and switch between No Rail and With Rail to see the shadow the guideway adds.",
+  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the south or north view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds.",
 
-  /* Days, in the order the buttons appear. "id" is the folder name under frames/.
+  /* Camera views, in the order the buttons appear. "id" is the top folder under frames/.
+     note: which render set the view comes from. It isn't shown on the page; it's here for your records. */
+  views: [
+    { id: "south", name: "South view", note: "Shadow Study 5" },
+    { id: "north", name: "North view", note: "Shadow Study 6" }
+  ],
+  defaultView: "south",
+
+  /* Days, in the order the buttons appear. "id" is the folder name under frames/<view>/.
      tz:       optional time zone label shown after the time (e.g. "PDT"). Leave "" to hide.
      from, to: daylight window. Frames outside it are left off the page, so the full 24-hour render can be
                posted. Set to the hours when the sun is at least 5 degrees up at Hylebos Creek; below that the
@@ -22,7 +30,7 @@ window.SHADOW_CONFIG = {
   ],
   defaultDay: "summer-solstice",
 
-  /* The two conditions. "id" is the sub-folder name inside each day's folder. */
+  /* The two conditions. "id" is the folder name inside each day's folder. */
   conditions: {
     off: { id: "no-rail",   label: "No Rail" },
     on:  { id: "with-rail", label: "With Rail" }

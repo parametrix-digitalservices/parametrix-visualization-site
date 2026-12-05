@@ -5,19 +5,25 @@
 
   var C = window.SHADOW_CONFIG || {};
   var F = window.SHADOW_FRAMES || {};
+  var VERSION = String(window.SHADOW_FRAMES_VERSION || '');
   var DAYS = (C.days || []).filter(function (d) { return d && d.id; });
+  var VIEWS = (C.views || []).filter(function (v) { return v && v.id; });
+  if (!VIEWS.length) VIEWS = [{ id: '', name: '' }];            // no views set: frames/<day>/<condition>/
+  var MULTI = VIEWS.length > 1;
   var CONDS = C.conditions || {};
   var OFF = CONDS.off || { id: 'no-rail', label: 'No Rail' };
   var ON = CONDS.on || { id: 'with-rail', label: 'With Rail' };
   var H24 = C.timeFormat === '24h';
   var PLAY_MS = Math.max(150, (Number(C.playSeconds) || 0.8) * 1000);
   var NS = 'shadow:' + location.pathname.replace(/index\.html$/, '') + ':';
+  var STANDALONE = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
 
   var store = {
     get: function (k) { try { return localStorage.getItem(NS + k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(NS + k, v); } catch (e) {} }
   };
   function $(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
   /* ---------- reading the time from a file name ---------- */
   // Accepts 0600, 06-00, 06_00, 06h00, 14.30, 6AM, 6-30pm, 6 p.m., 14h ... The last time in the name wins,
@@ -83,13 +89,15 @@
   function hhmm(min) { return pad(Math.floor(min / 60)) + pad(min % 60); }
 
   /* ---------- frame lists ---------- */
-  function frameUrl(day, cond, file) {
+  function frameUrl(view, day, cond, file) {
     file = String(file);
     if (/^(https?:)?\/\//.test(file)) return file;
-    return 'frames/' + [day, cond].concat(file.split('/')).map(encodeURIComponent).join('/');
+    var parts = (view ? [view] : []).concat([day, cond], file.split('/'));
+    return 'frames/' + parts.map(encodeURIComponent).join('/') + (VERSION ? '?v=' + encodeURIComponent(VERSION) : '');
   }
-  function buildDay(dayId) {
-    var lists = F[dayId] || {}, byKey = {}, out = [];
+  function buildDay(viewId, dayId) {
+    var src = viewId ? (F[viewId] || {}) : F;
+    var lists = src[dayId] || {}, byKey = {}, out = [];
     [['off', OFF.id], ['on', ON.id]].forEach(function (pair) {
       (lists[pair[1]] || []).forEach(function (entry, i) {
         var file = typeof entry === 'string' ? entry : entry && (entry.file || entry.src);
@@ -98,7 +106,7 @@
         var key = min != null ? 't' + min : 'f' + i;
         var f = byKey[key];
         if (!f) { f = byKey[key] = { min: min, order: i, name: stem(file), off: null, on: null }; out.push(f); }
-        f[pair[0]] = { url: frameUrl(dayId, pair[1], file), file: file };
+        f[pair[0]] = { url: frameUrl(viewId, dayId, pair[1], file), file: file };
       });
     });
     var day = DAY[dayId] || {}, lo = day.from ? parseClock(day.from) : null, hi = day.to ? parseClock(day.to) : null;
@@ -114,8 +122,13 @@
     });
     return out;
   }
-  var FRAMES = {}, DAY = {};
-  DAYS.forEach(function (d) { DAY[d.id] = d; FRAMES[d.id] = buildDay(d.id); });
+  var FRAMES = {}, DAY = {}, VIEW = {};
+  DAYS.forEach(function (d) { DAY[d.id] = d; });
+  VIEWS.forEach(function (v) {
+    VIEW[v.id] = v;
+    FRAMES[v.id] = {};
+    DAYS.forEach(function (d) { FRAMES[v.id][d.id] = buildDay(v.id, d.id); });
+  });
 
   /* ---------- image cache / preloading ---------- */
   var cache = {};
@@ -133,27 +146,35 @@
     return c;
   }
   var preloadToken = 0;
-  function preloadDay() {
-    var list = FRAMES[state.day] || [], token = ++preloadToken, urls = [], seen = {};
+  function preload() {
+    var lst = list(), token = ++preloadToken, urls = [], seen = {};
     function add(f, first) {
       if (!f) return;
-      var a = state.on ? [f.on, f.off] : [f.off, f.on];
-      if (!first) a = [f.off, f.on];
+      var a = first && state.on ? [f.on, f.off] : [f.off, f.on];
       a.forEach(function (e) { if (e && !seen[e.url]) { seen[e.url] = 1; urls.push(e.url); } });
     }
-    for (var d = 0; d < list.length; d++) {
-      add(list[state.idx + d], d === 0);
-      if (d) add(list[state.idx - d]);
+    // this view and day, nearest hours first
+    for (var d = 0; d < lst.length; d++) {
+      add(lst[state.idx + d], d === 0);
+      if (d) add(lst[state.idx - d]);
     }
-    var total = urls.length, done = 0, next = 0;
-    if (!total) { $('load').hidden = true; return; }
+    var total = urls.length;
+    // then the same hour in the other views, so switching views is instant
+    var cur = frame();
+    VIEWS.forEach(function (v) {
+      if (v.id === state.view || !cur) return;
+      var other = FRAMES[v.id][state.day] || [];
+      add(other[nearestIdx(other, cur.min)]);
+    });
+    var done = 0, next = 0;
+    if (!urls.length) { $('load').hidden = true; return; }
     function progress() {
       if (token !== preloadToken) return;
       $('load').hidden = done >= total;
-      $('load').firstChild.style.width = Math.round(done / total * 100) + '%';
+      $('load').firstChild.style.width = Math.round(Math.min(done, total) / Math.max(total, 1) * 100) + '%';
     }
     function pump() {
-      if (token !== preloadToken || next >= total) return;
+      if (token !== preloadToken || next >= urls.length) return;
       load(urls[next++]).p.then(function () { done++; progress(); pump(); });
     }
     progress();
@@ -161,13 +182,14 @@
   }
 
   /* ---------- state ---------- */
-  var state = { day: '', idx: 0, on: false, swipe: false, pos: 50, playing: false, lastMin: null };
+  var state = { view: '', day: '', idx: 0, on: false, swipe: false, pos: 50, playing: false, lastMin: null };
   var timer = null, arSet = false;
   var el = {};
 
-  function list() { return FRAMES[state.day] || []; }
+  function list() { return (FRAMES[state.view] || {})[state.day] || []; }
   function frame() { return list()[state.idx] || null; }
   function pct(i, n) { return n > 1 ? i / (n - 1) : 0; }
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
 
   function nearestIdx(lst, min) {
     if (!lst.length) return 0;
@@ -179,11 +201,16 @@
     });
     return best;
   }
+  function where() {           // "the north view on the vernal equinox (Mar 20)"
+    var d = DAY[state.day], v = VIEW[state.view];
+    return (MULTI ? 'the ' + v.name.toLowerCase() + ' on ' : '') + 'the ' + d.name.toLowerCase() + ' (' + d.date + ')';
+  }
 
   /* ---------- rendering ---------- */
   function setImg(img, entry, f, cond) {
     if (!entry) { img.removeAttribute('src'); delete img.dataset.want; return; }
-    img.alt = (C.title ? C.title.replace(/\s*shadow study\s*$/i, '') + ', ' : '') + cond.label + ', ' + f.label + ', ' + DAY[state.day].name + ' (' + DAY[state.day].date + ')';
+    var d = DAY[state.day], v = VIEW[state.view];
+    img.alt = (C.title ? C.title.replace(/\s*shadow study\s*$/i, '') + ', ' : '') + (MULTI ? v.name + ', ' : '') + cond.label + ', ' + f.label + ', ' + d.name + ' (' + d.date + ')';
     if (img.dataset.want === entry.url) return;
     img.dataset.want = entry.url;
     var c = load(entry.url);
@@ -203,11 +230,11 @@
   }
 
   function notice() {
-    var f = frame(), msg = '', d = DAY[state.day];
+    var f = frame(), msg = '';
     if (!list().length) {
-      var any = DAYS.some(function (x) { return FRAMES[x.id].length; });
+      var any = VIEWS.some(function (v) { return DAYS.some(function (x) { return FRAMES[v.id][x.id].length; }); });
       msg = '<div><b>' + (any ? 'Not posted yet' : 'Frames not posted yet') + '</b>' +
-        (any ? 'Frames for the ' + esc(d.name.toLowerCase()) + ' (' + esc(d.date) + ') haven’t been posted.' : 'The shadow study frames will appear here once they’re posted.') + '</div>';
+        (any ? 'Frames for ' + esc(where()) + ' haven’t been posted.' : 'The shadow study frames will appear here once they’re posted.') + '</div>';
     } else if (f) {
       var need = state.swipe ? [['off', OFF], ['on', ON]] : [state.on ? ['on', ON] : ['off', OFF]];
       var missing = [], failed = [], waiting = false;
@@ -219,7 +246,7 @@
         else if (!c || !c.ok) waiting = true;
       });
       el.stage.classList.toggle('waiting', waiting);
-      if (missing.length) msg = '<div><b>No ' + esc(missing.join(' or ')) + ' frame</b>for ' + esc(f.label) + ' on the ' + esc(d.name.toLowerCase()) + '.</div>';
+      if (missing.length) msg = '<div><b>No ' + esc(missing.join(' or ')) + ' frame</b>for ' + esc(f.label) + ', ' + esc(where()) + '.</div>';
       else if (failed.length) msg = '<div><b>Frame didn’t load</b>' + esc(failed.join(', ')) + '</div>';
     }
     el.msg.innerHTML = msg;
@@ -228,7 +255,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function render() {
-    var lst = list(), n = lst.length, f = frame(), d = DAY[state.day];
+    var lst = list(), n = lst.length, f = frame(), d = DAY[state.day], v = VIEW[state.view];
     if (f && f.min != null) state.lastMin = f.min;
     el.stage.classList.toggle('on', state.on);
     el.stage.classList.toggle('swipe', state.swipe);
@@ -237,19 +264,19 @@
     el.range.max = Math.max(0, n - 1);
     el.range.value = state.idx;
     el.range.disabled = n < 2;
-    var p = pct(state.idx, n);
-    el.range.style.setProperty('--fill', 'calc(11px + (100% - 22px) * ' + p.toFixed(4) + ')');
+    el.scrub.classList.toggle('disabled', n < 2);
+    el.scrub.style.setProperty('--p', pct(state.idx, n).toFixed(4));
     el.range.setAttribute('aria-valuetext', f ? f.label : 'No frames');
     el.prev.disabled = !f || state.idx <= 0;
     el.next.disabled = !f || state.idx >= n - 1;
     el.play.disabled = n < 2;
-    [].forEach.call(el.ticks.children, function (t, i) { t.classList.toggle('on', i === state.idx); });
+    each(el.ticks.children, function (t, i) { t.classList.toggle('on', i === state.idx); });
 
     el.roTime.textContent = f ? f.label : '–';
     el.roTz.textContent = f && f.min != null && d.tz ? d.tz : '';
     el.roCount.textContent = f ? 'Frame ' + (state.idx + 1) + ' of ' + n : '';
     el.stampTime.textContent = f ? f.label + (f.min != null && d.tz ? ' ' + d.tz : '') : '';
-    el.stampDay.textContent = d.name + ' · ' + d.date;
+    el.stampDay.textContent = (MULTI ? v.name + ' · ' : '') + d.name + ' · ' + d.date;
 
     if (f) {
       setImg(el.imgOff, f.off, f, OFF);
@@ -265,15 +292,11 @@
     el.ticks.innerHTML = '';
     var lst = list();
     lst.forEach(function (f, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tick';
-      b.tabIndex = -1;
-      b.textContent = f.short;
-      b.title = f.label;
-      b.style.left = (pct(i, lst.length) * 100) + '%';
-      b.addEventListener('click', function () { stop(); go(i); });
-      el.ticks.appendChild(b);
+      var t = document.createElement('span');
+      t.className = 'tick';
+      t.textContent = f.short;
+      t.style.left = (pct(i, lst.length) * 100) + '%';
+      el.ticks.appendChild(t);
     });
     thinTicks();
   }
@@ -282,53 +305,78 @@
     if (!n) return;
     var gap = n > 1 ? el.ticks.clientWidth / (n - 1) : 999;
     var step = gap >= 36 ? 1 : Math.ceil(36 / Math.max(gap, 1));
-    [].forEach.call(el.ticks.children, function (t, i) { t.classList.toggle('quiet', i % step !== 0); });
+    each(el.ticks.children, function (t, i) { t.classList.toggle('quiet', i % step !== 0); });
+  }
+  function refreshButtons() {
+    each(el.views.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === state.view)); });
+    each(el.days.children, function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.day === state.day));
+      b.classList.toggle('empty', !(FRAMES[state.view][b.dataset.day] || []).length);
+    });
+    el.sw.setAttribute('aria-checked', String(state.on));
+    el.lblOff.classList.toggle('active', !state.on);
+    el.lblOn.classList.toggle('active', state.on);
+    el.swipeBtn.setAttribute('aria-pressed', String(state.swipe));
+    el.rail.classList.toggle('swiping', state.swipe);
+    el.swipe.tabIndex = state.swipe ? 0 : -1;
   }
 
+  // Size the picture to the space left once the controls are laid out, so the page needs no scrolling.
   function fit() {
-    var fs = document.fullscreenElement === el.viewer || document.webkitFullscreenElement === el.viewer;
-    var chrome = (fs ? 30 : el.bar.offsetHeight + 56) + el.toprow.offsetHeight + el.controls.offsetHeight;
+    var immersive = isFs() || STANDALONE;
+    document.documentElement.classList.toggle('immersive', immersive);
+    document.documentElement.classList.toggle('is-fs', isFs());
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    var cs = getComputedStyle(el.viewer), ws = getComputedStyle(el.stageWrap);
+    var chrome = (immersive ? 0 : el.bar.offsetHeight + 8)
+      + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      + el.toprow.offsetHeight + el.controls.offsetHeight
+      + parseFloat(ws.marginTop) + parseFloat(ws.marginBottom);
     var ar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ar')) || 16 / 9;
-    var h = Math.max(220, window.innerHeight - chrome);
-    el.stage.style.setProperty('--maxw', Math.round(h * ar) + 'px');
+    var h = Math.max(200, vh - chrome);
+    el.stage.style.setProperty('--maxw', Math.floor(h * ar) + 'px');
     thinTicks();
   }
 
   /* ---------- actions ---------- */
   function go(i) {
     var n = list().length;
-    state.idx = Math.max(0, Math.min(n - 1, i));
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === state.idx && el.range.value == i && hashReady) { return; }
+    state.idx = i;
     render();
   }
-  function setDay(id) {
-    if (!DAY[id] || id === state.day) return;
-    var f = frame(), min = f && f.min != null ? f.min : state.lastMin;
-    state.day = id;
+  function moveTo(changes) {
+    var f = frame(), min = f && f.min != null ? f.min : state.lastMin, oldN = list().length;
+    for (var k in changes) state[k] = changes[k];
     state.idx = nearestIdx(list(), min);
-    [].forEach.call(el.days.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.day === id)); });
-    buildTicks();
+    refreshButtons();
+    if (list().length !== oldN || changes.day || changes.view) buildTicks();
     if (list().length < 2) stop();
     render();
-    preloadDay();
+    preload();
+  }
+  function setView(id) { if (VIEW[id] && id !== state.view) moveTo({ view: id }); }
+  function setDay(id) { if (DAY[id] && id !== state.day) moveTo({ day: id }); }
+  function cycleView() {
+    var i = VIEWS.findIndex(function (v) { return v.id === state.view; });
+    setView(VIEWS[(i + 1) % VIEWS.length].id);
   }
   function setRail(on) {
-    if (state.swipe) setSwipe(false);
+    state.swipe = false;
     state.on = !!on;
-    el.sw.setAttribute('aria-checked', String(state.on));
-    el.lblOff.classList.toggle('active', !state.on);
-    el.lblOn.classList.toggle('active', state.on);
+    refreshButtons();
     render();
   }
   function setSwipe(v) {
     state.swipe = !!v;
-    el.swipeBtn.setAttribute('aria-pressed', String(state.swipe));
-    el.rail.classList.toggle('swiping', state.swipe);
-    el.swipe.tabIndex = state.swipe ? 0 : -1;
+    refreshButtons();
     render();
   }
   function setPos(v) {
     state.pos = Math.max(0, Math.min(100, +v || 0));
     el.stage.style.setProperty('--pos', state.pos + '%');
+    el.swipe.value = state.pos;
   }
   function play() {
     var n = list().length;
@@ -352,18 +400,41 @@
   }
   function toggleFs() {
     var v = el.viewer;
-    if (document.fullscreenElement || document.webkitFullscreenElement) {
+    if (isFs()) {
       (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     } else {
-      (v.requestFullscreen || v.webkitRequestFullscreen).call(v);
+      var p = (v.requestFullscreen || v.webkitRequestFullscreen).call(v);
+      if (p && p.catch) p.catch(function () {});
     }
   }
 
-  /* ---------- link to the current view (#day=…&t=…&rail=…) ---------- */
+  // Press-and-drag helper for mouse, pen and touch. onMove gets the pointer's x position.
+  function drag(target, onStart, onMove, onEnd) {
+    var id = null;
+    target.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || id !== null) return;
+      if (onStart && onStart(e) === false) return;
+      id = e.pointerId;
+      try { target.setPointerCapture(id); } catch (err) {}
+      onMove(e.clientX);
+      e.preventDefault();
+    });
+    target.addEventListener('pointermove', function (e) { if (e.pointerId === id) onMove(e.clientX); });
+    function end(e) {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (onEnd) onEnd();
+    }
+    target.addEventListener('pointerup', end);
+    target.addEventListener('pointercancel', end);
+    target.addEventListener('lostpointercapture', end);
+  }
+
+  /* ---------- link to the current view (#view=…&day=…&t=…&rail=…&swipe=…) ---------- */
   var hashReady = false;
   function syncHash() {
     if (!hashReady) return;
-    var f = frame(), q = 'day=' + state.day;
+    var f = frame(), q = (MULTI ? 'view=' + state.view + '&' : '') + 'day=' + state.day;
     if (f && f.min != null) q += '&t=' + hhmm(f.min);
     q += '&rail=' + (state.on ? ON.id : OFF.id);
     q += '&swipe=' + (state.swipe ? 1 : 0);
@@ -379,17 +450,19 @@
   }
 
   /* ---------- start ---------- */
+  var VIEW_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+
   function boot() {
     document.title = C.title || 'Shadow Study';
     $('app').hidden = false;
-    ['bar', 'viewer', 'toprow', 'controls', 'stage', 'days', 'ticks', 'msg', 'rail'].forEach(function (k) {
-      el[k] = document.querySelector('.' + k) || $(k);
-    });
-    el.viewer = $('viewer'); el.stage = $('stage'); el.days = $('days'); el.ticks = $('ticks'); el.msg = $('msg');
+    el.bar = document.querySelector('.bar'); el.toprow = document.querySelector('.toprow');
+    el.controls = document.querySelector('.controls'); el.rail = document.querySelector('.rail');
+    el.viewer = $('viewer'); el.stageWrap = $('stage-wrap'); el.stage = $('stage');
+    el.views = $('views'); el.days = $('days'); el.ticks = $('ticks'); el.msg = $('msg');
     el.imgOff = $('img-off'); el.imgOn = $('img-on');
-    el.range = $('time-range'); el.prev = $('btn-prev'); el.next = $('btn-next'); el.play = $('btn-play');
+    el.range = $('time-range'); el.scrub = $('scrub'); el.prev = $('btn-prev'); el.next = $('btn-next'); el.play = $('btn-play');
     el.sw = $('rail-switch'); el.lblOff = $('lbl-off'); el.lblOn = $('lbl-on');
-    el.swipeBtn = $('btn-swipe'); el.swipe = $('swipe-range');
+    el.swipeBtn = $('btn-swipe'); el.swipe = $('swipe-range'); el.hit = $('swipe-hit');
     el.roTime = $('ro-time'); el.roTz = $('ro-tz'); el.roCount = $('ro-count');
     el.stampTime = $('stamp-time'); el.stampDay = $('stamp-day');
 
@@ -400,12 +473,23 @@
     el.lblOff.textContent = OFF.label; $('tag-off').textContent = OFF.label;
     el.lblOn.textContent = ON.label; $('tag-on').textContent = ON.label;
     el.sw.setAttribute('aria-label', 'Show ' + ON.label + ' (off shows ' + OFF.label + ')');
-    el.swipe.setAttribute('aria-label', 'Drag to compare ' + OFF.label + ' and ' + ON.label);
+    el.swipe.setAttribute('aria-label', 'Divider between ' + OFF.label + ' and ' + ON.label);
 
+    VIEWS.forEach(function (v, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'view-btn';
+      b.dataset.view = v.id;
+      b.title = v.name + ' (V)';
+      b.innerHTML = VIEW_ICON + '<span>' + esc(v.name) + '</span>';
+      b.addEventListener('click', function () { setView(v.id); });
+      el.views.appendChild(b);
+    });
+    el.views.classList.toggle('single', !MULTI);
     DAYS.forEach(function (d, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'day' + (FRAMES[d.id].length ? '' : ' empty');
+      b.className = 'day';
       b.dataset.day = d.id;
       b.title = d.name + ', ' + d.date + ' (' + (i + 1) + ')';
       b.innerHTML = '<span class="d-name">' + esc(d.name) + '</span><span class="d-date">' + esc(d.date) + '</span>';
@@ -415,23 +499,30 @@
 
     // starting view: link > config defaults
     var q = readHash();
-    var day = DAY[q.day] ? q.day : DAY[C.defaultDay] ? C.defaultDay : (DAYS[0] && DAYS[0].id);
+    state.view = VIEW[q.view] != null && q.view ? q.view : VIEW[C.defaultView] ? C.defaultView : VIEWS[0].id;
+    state.day = DAY[q.day] ? q.day : DAY[C.defaultDay] ? C.defaultDay : (DAYS[0] && DAYS[0].id);
     state.on = q.rail ? q.rail === ON.id : C.defaultCondition === ON.id;
     state.swipe = q.swipe ? q.swipe === '1' : !!C.defaultSwipe;
-    var startMin = q.t ? parseClock(q.t) : 12 * 60;
-    state.day = day;
-    state.idx = nearestIdx(list(), startMin);
-    [].forEach.call(el.days.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.day === day)); });
-    el.sw.setAttribute('aria-checked', String(state.on));
-    el.lblOff.classList.toggle('active', !state.on);
-    el.lblOn.classList.toggle('active', state.on);
-    el.swipeBtn.setAttribute('aria-pressed', String(state.swipe));
-    el.rail.classList.toggle('swiping', state.swipe);
-    el.swipe.tabIndex = state.swipe ? 0 : -1;
+    state.idx = nearestIdx(list(), q.t ? parseClock(q.t) : 12 * 60);
+    refreshButtons();
     setPos(50);
 
-    // events
+    // time slider: press or drag anywhere along it; arrow keys when it has focus
+    function idxAt(x) {
+      var r = el.range.getBoundingClientRect(), n = list().length;
+      var t = parseFloat(getComputedStyle(el.scrub).getPropertyValue('--thumb')) || 22;
+      return Math.round(Math.max(0, Math.min(1, (x - r.left - t / 2) / Math.max(1, r.width - t))) * (n - 1));
+    }
+    drag(el.scrub, function () { if (list().length < 2) return false; stop(); }, function (x) { go(idxAt(x)); });
     el.range.addEventListener('input', function () { stop(); go(+el.range.value); });
+
+    // swipe divider: press or drag anywhere on the picture
+    drag(el.hit, function () { el.stage.classList.add('dragging'); }, function (x) {
+      var r = el.stage.getBoundingClientRect();
+      setPos((x - r.left) / r.width * 100);
+    }, function () { el.stage.classList.remove('dragging'); });
+    el.swipe.addEventListener('input', function () { setPos(el.swipe.value); });
+
     el.prev.addEventListener('click', function () { stop(); go(state.idx - 1); });
     el.next.addEventListener('click', function () { stop(); go(state.idx + 1); });
     el.play.addEventListener('click', function () { state.playing ? stop() : play(); });
@@ -439,13 +530,17 @@
     el.lblOff.addEventListener('click', function () { setRail(false); });
     el.lblOn.addEventListener('click', function () { setRail(true); });
     el.swipeBtn.addEventListener('click', function () { setSwipe(!state.swipe); });
-    el.swipe.addEventListener('input', function () { setPos(el.swipe.value); });
-    var fsOk = el.viewer.requestFullscreen || el.viewer.webkitRequestFullscreen;
+
+    var fsOk = !!(el.viewer.requestFullscreen || el.viewer.webkitRequestFullscreen) && !STANDALONE;
     $('btn-fs').hidden = !fsOk;
     $('btn-fs').addEventListener('click', toggleFs);
-    document.addEventListener('fullscreenchange', fit);
-    document.addEventListener('webkitfullscreenchange', fit);
-    window.addEventListener('resize', fit);
+    var refit = function () { requestAnimationFrame(fit); };
+    document.addEventListener('fullscreenchange', refit);
+    document.addEventListener('webkitfullscreenchange', refit);
+    window.addEventListener('resize', refit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+    if (window.visualViewport) visualViewport.addEventListener('resize', refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
     document.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -464,6 +559,8 @@
         setRail(!state.on); e.preventDefault();
       } else if (k === 's' || k === 'S') {
         setSwipe(!state.swipe);
+      } else if ((k === 'v' || k === 'V') && MULTI) {
+        cycleView();
       } else if ((k === 'f' || k === 'F') && fsOk) {
         toggleFs();
       } else if (/^[1-9]$/.test(k) && DAYS[+k - 1]) {
@@ -475,7 +572,7 @@
     fit();
     hashReady = true;
     render();
-    preloadDay();
+    preload();
   }
 
   /* ---------- optional password gate ---------- */

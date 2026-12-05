@@ -1,6 +1,6 @@
 # TDLE Hylebos Creek shadow study
 
-Hour-by-hour shadow frames of Hylebos Creek, with and without the light rail, for four days of the year. It isn't linked from the rest of the site; share the link directly.
+Hour-by-hour shadow frames of Hylebos Creek, with and without the light rail, from two camera views (south and north) for four days of the year. It isn't linked from the rest of the site; share the link directly.
 
 **Page:** `https://parametrix-digitalservices.github.io/parametrix-visualization-site/tdle-hylebos-shadow-study/`
 
@@ -8,38 +8,52 @@ Viewers can:
 
 | Control | What it does |
 |---|---|
+| **South view / North view** | The two camera positions. South (Shadow Study 5) is the default; north is Shadow Study 6. Switching keeps the day, time and comparison mode (or press V). |
 | **Day buttons** | Vernal equinox, summer solstice (the default), autumnal equinox, winter solstice. Switching days keeps the same time when that day has it. |
-| **Time slider** | Steps through the frames. The time shown is read from each file name. Play runs through the day; ← → step one frame. |
+| **Time slider** | Press or drag anywhere along it, including the hour labels. The time shown is read from each file name. Play runs through the day; ← → step one frame. |
 | **No Rail / With Rail switch** | Flips between the two conditions at the same time of day (or press R). |
-| **Swipe compare** | Shows both at once with a divider to drag (or press S). The page opens in this view; click the switch or press S for the full-frame flip. |
-| **Full screen** | For meetings (or press F). |
+| **Swipe compare** | Shows both at once with a divider; press or drag anywhere on the picture to move it (or press S). The page opens in this view; tap the switch or press S for the full-frame flip. |
+| **Full screen** | Hides the page header and fits the viewer to the screen, for meetings and tablets (or press F). |
 
-The address bar keeps the current view (`#day=winter-solstice&t=1500&rail=with-rail&swipe=0`), so a copied link opens on that exact frame.
+The address bar keeps the current view (`#view=north&day=winter-solstice&t=1500&rail=with-rail&swipe=0`), so a copied link opens on that exact frame.
+
+## On a tablet
+
+The page is built to be used full screen on an iPad or Android tablet, ideally in landscape:
+
+- **Full screen button** (bottom right): the controls shrink to one row at the top and one at the bottom, and the picture fills the rest. Tap it again, or use the browser's own close button, to leave full screen.
+- **Add to Home Screen** for a kiosk-style app with no browser bars at all. On an iPad: Safari, Share, Add to Home Screen. It opens straight into full screen, with a Parametrix icon labelled "Shadow Study".
+- Buttons, the switch, the divider handle and the slider are sized for fingers on touch screens, and the slider and divider respond to a tap anywhere along them, not just on the handle.
+- Each day's frames for the current view load in the background once the page opens, about 28 MB. Load the page once on Wi-Fi before a meeting so flipping and Play are instant.
 
 ## Folder layout
 
 ```
 tdle-hylebos-shadow-study/
-├── config.js            title, day names and dates, labels, time format, optional password
+├── config.js            title, views, day names and dates, labels, time format, optional password
 ├── frames.js            list of frame files (made by update-frames.ps1)
 ├── update-frames.ps1    rebuilds frames.js from the frames folders
 ├── index.html, viewer.js, viewer.css
+├── manifest.webmanifest, icons/   home-screen app settings and icon
 └── frames/
-    ├── vernal-equinox/    no-rail/   with-rail/
-    ├── summer-solstice/   no-rail/   with-rail/
-    ├── autumnal-equinox/  no-rail/   with-rail/
-    └── winter-solstice/   no-rail/   with-rail/
+    ├── south/                         Shadow Study 5
+    │   ├── vernal-equinox/    no-rail/   with-rail/
+    │   ├── summer-solstice/   no-rail/   with-rail/
+    │   ├── autumnal-equinox/  no-rail/   with-rail/
+    │   └── winter-solstice/   no-rail/   with-rail/
+    └── north/                         Shadow Study 6
+        └── (same four days)
 ```
 
 ## Posting frames
 
 1. Export each frame as **JPG** (browsers can't show EXR or TIFF, and the 4K PNGs from After Effects are about 20 MB each). About **2560 px wide at quality 85** keeps each frame near 1 MB. Both conditions should be the same size and framing so the switch lines up.
-2. Copy only the **daylight** frames into the matching `frames/<day>/<no-rail or with-rail>/` folder (see the hours below). Night frames would be hidden anyway, but they'd still add to the repository.
+2. Copy only the **daylight** frames into the matching `frames/<south or north>/<day>/<no-rail or with-rail>/` folder (see the hours below). Night frames would be hidden anyway, but they'd still add to the repository. When replacing frames, delete the old ones from the folder first.
 3. In this folder, run:
    ```
    powershell -ExecutionPolicy Bypass -File .\update-frames.ps1
    ```
-   It lists how many frames it found per folder and rewrites `frames.js`.
+   It lists how many frames it found per folder and rewrites `frames.js`, with a new version stamp so nobody's browser keeps showing replaced frames.
 4. Commit and push. Pages updates in a minute or two.
 
 ### Daylight hours
@@ -53,31 +67,32 @@ Renders cover all 24 hours. The page shows only the hours when the sun is at lea
 | Autumnal equinox · Sep 22 | 8 AM – 6 PM PDT | 11 | 6:57 AM / 7:07 PM |
 | Winter solstice · Dec 21 | 9 AM – 3 PM PST | 7 | 7:54 AM / 4:22 PM |
 
-The summer solstice renders (Shadow Study 4 and 5) confirm the cut-off: 9 PM (sun 0.4° up) is black, while 6 AM (5.8°) and 8 PM (9.2°) are dim but show sunlight on the treetops.
+The summer solstice renders confirm the cut-off in both views: 9 PM (sun 0.4° up) is black, while 6 AM (5.8°) and 8 PM (9.2°) are dim but show sunlight on the treetops.
 
-The summer solstice frames posted now are from **Shadow Study 5** (Pre-Final Preferred Alt). File names carry the study number so a browser never shows a cached frame from an earlier study.
+Posted now: the summer solstice for both views, from the revised **Shadow Study 5** (south) and **Shadow Study 6** (north), Pre-Final Preferred Alt.
 
 ### Times in file names
 
 The page reads the time from each file name, so frames can be named however the render comes out, as long as the time is in there. All of these read correctly:
 
-`Hylebos_Study5_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
+`Hylebos_South_Study5_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
 
 - When a name has more than one number that looks like a time (a date, say), the **last** one wins, and one written with AM/PM wins over a 24-hour one.
 - A trailing frame number from the render queue (`….0000.jpg`) is ignored.
 - No Rail and With Rail frames are paired by their time, so the two folders don't need matching names.
 - If a frame shows its file name instead of a time, the page couldn't find one. Rename it, or set the time by hand in `frames.js`: `{ "file": "odd-name.jpg", "time": "14:00" }`. (Hand edits are lost the next time the script runs.)
 
-A day with no frames shows "not posted" on its button. A time that has a No Rail frame but no With Rail frame (or the reverse) shows a notice instead of a picture.
+A day with no frames for the current view is dimmed (and says "not posted" on wider screens). A time that has a No Rail frame but no With Rail frame (or the reverse) shows a notice instead of a picture.
 
 ## Settings (`config.js`)
 
 - **`timeFormat`**: `"12h"` (2:00 PM) or `"24h"` (14:00).
 - **`tz`** on each day: optional label after the time, e.g. `"PDT"` for the summer and equinox days and `"PST"` for the winter solstice.
-- **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (swipe compare is on by default).
+- **`views`**: the camera views, in button order. `id` is the folder under `frames/`; `name` is the button label.
+- **`defaultView`**, **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (south view, summer solstice, swipe compare).
 - **`playSeconds`**: how long each frame stays up during Play.
 - **`passwordHash`**: blank means no password. To reuse the TDLE review page's password, copy its `passwordHash` from `../tdle-review/config.js` and leave `passwordSalt` as `"tdle-review:"`. Like the review page, it's a courtesy lock: the repository is public, so the frames themselves can be browsed on github.com.
 
 ## Repo size
 
-The summer solstice is 30 frames and about 28 MB. All four days come to 88 frames, roughly 85 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.
+The summer solstice is 30 frames and about 28 MB per view. Both views across all four days come to 176 frames, roughly 170 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.
