@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hylebos Creek Shadow Study: Viewer Guide</title>
+<style>
+@font-face { font-family: 'Roboto Slab'; font-weight: 600; src: url(roboto-slab-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto Slab'; font-weight: 700; src: url(roboto-slab-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Assistant'; font-weight: 400; src: url(assistant-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Assistant'; font-weight: 600; src: url(assistant-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Assistant'; font-weight: 700; src: url(assistant-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Assistant'; font-weight: 800; src: url(assistant-latin-800-normal.woff2) format('woff2'); }
+
+@page { size: letter; margin: 0.75in; }
+:root { --red: #EE3D24; --charcoal: #333333; --gray: #676768; --light: #F2F2F2; --rule: #D9D9D9; --blue: #0073BB; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Assistant', sans-serif; font-size: 11pt; line-height: 1.32; color: var(--charcoal); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 7in; height: 9.5in; display: flex; flex-direction: column; }
+a { color: var(--blue); text-decoration: none; }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 9pt; border-bottom: 1pt solid var(--red); }
+.top img { width: 1.25in; display: block; }
+.top .proj { font-size: 9pt; font-weight: 700; letter-spacing: .9pt; text-transform: uppercase; color: var(--gray); text-align: right; }
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 12pt; margin-top: 12pt; }
+h1 { font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 22pt; line-height: 1.1; margin: 0; }
+.kicker { font-weight: 800; font-size: 11pt; letter-spacing: 1pt; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+.lede { margin: 6pt 0 0; }
+.open { margin-top: 7pt; padding: 6pt 10pt; background: var(--light); border-left: 3pt solid var(--red); }
+.open b { display: block; font-size: 9pt; letter-spacing: .8pt; text-transform: uppercase; color: var(--gray); }
+.open a { font-weight: 700; font-size: 10.5pt; word-break: break-all; }
+.open span { display: block; font-size: 10pt; color: var(--gray); margin-top: 1pt; }
+
+/* screenshot + callouts */
+.shot { position: relative; width: 6.5in; margin: 11pt auto 0; }
+.shot img { width: 100%; display: block; border: .75pt solid #BBB; }
+.pin { position: absolute; width: 19pt; height: 19pt; margin: -9.5pt 0 0 -9.5pt; border-radius: 50%; background: var(--red); color: #fff; border: 1.5pt solid #fff; box-shadow: 0 0 0 .75pt rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10pt; line-height: 1; }
+
+/* numbered steps */
+.steps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20pt; margin-top: 11pt; }
+.steps ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5pt; }
+.steps li { display: grid; grid-template-columns: 17pt 1fr; column-gap: 5pt; align-items: start; }
+.steps .n { width: 15pt; height: 15pt; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; margin-top: 1pt; }
+.steps b { font-weight: 700; }
+
+/* tips */
+.tips { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20pt; row-gap: 6pt; margin-top: 8pt; padding-top: 8pt; border-top: .75pt solid var(--rule); }
+.tips h2 { font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 11pt; margin: 0 0 3pt; }
+.tips p { margin: 0; font-size: 10.5pt; }
+kbd { display: inline-block; min-width: 13pt; padding: 0 3pt; border: .75pt solid #BBB; border-bottom-width: 1.5pt; border-radius: 2.5pt; font-family: 'Assistant', sans-serif; font-weight: 700; font-size: 8.5pt; line-height: 1.35; text-align: center; background: #fff; }
+.keys { grid-column: 1 / -1; margin: 0; font-size: 10.5pt; }
+.keys kbd { margin: 0 1pt; }
+
+/* footer */
+.foot { margin-top: auto; padding-top: 6pt; border-top: .75pt solid var(--rule); display: flex; justify-content: space-between; gap: 16pt; font-size: 8.5pt; color: var(--gray); }
+.foot b { color: var(--charcoal); }
+.foot .r { text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <img src="primary-no-tagline.png" alt="Parametrix">
+    <div class="proj">Sound Transit<br>Tacoma Dome Link Extension</div>
+  </div>
+
+  <div class="title">
+    <h1>Hylebos Creek Shadow Study</h1>
+    <div class="kicker">Viewer guide</div>
+  </div>
+  <p class="lede">Hour-by-hour shadows on Hylebos Creek, with and without the light rail guideway.</p>
+
+  <div class="open">
+    <b>Open the viewer</b>
+    <a href="https://parametrix-digitalservices.github.io/parametrix-visualization-site/tdle-hylebos-shadow-study/">parametrix-digitalservices.github.io/parametrix-visualization-site/tdle-hylebos-shadow-study/</a>
+    <span>Works in a current web browser on a computer or tablet. Nothing to install or sign in to.</span>
+  </div>
+
+  <div class="shot">
+    <img src="viewer-crop.jpg" alt="The shadow study viewer: south view, summer solstice, 12:00 PM, swipe compare">
+    <span class="pin" style="left:0.6%; top:5.1%">1</span>
+    <span class="pin" style="left:66.0%; top:5.1%">2</span>
+    <span class="pin" style="left:53.1%; top:42.9%">3</span>
+    <span class="pin" style="left:93.1%; top:9.4%">4</span>
+    <span class="pin" style="left:77.2%; top:9.4%">5</span>
+    <span class="pin" style="left:8.1%; top:87.0%">6</span>
+    <span class="pin" style="left:59.7%; top:87.0%">7</span>
+    <span class="pin" style="left:95.7%; top:87.0%">8</span>
+  </div>
+
+  <div class="steps">
+    <ol>
+      <li><span class="n">1</span><div><b>Pick a view:</b> south or north of the crossing.</div></li>
+      <li><span class="n">2</span><div><b>Pick a day.</b> The summer solstice (Jun 21) is ready for review; the other dates will follow.</div></li>
+      <li><span class="n">3</span><div><b>Drag the divider:</b> No Rail left, With Rail right.</div></li>
+      <li><span class="n">4</span><div><b>Swipe compare</b> turns the divider off or on.</div></li>
+    </ol>
+    <ol>
+      <li><span class="n">5</span><div><b>No Rail / With Rail.</b> With swipe off, flips between the two at the same hour.</div></li>
+      <li><span class="n">6</span><div><b>Play or step</b> through the day one hour at a time.</div></li>
+      <li><span class="n">7</span><div><b>Choose a time.</b> Drag or tap the slider. The time, view and date also show on the image.</div></li>
+      <li><span class="n">8</span><div><b>Full screen</b> for meetings and tablets.</div></li>
+    </ol>
+  </div>
+
+  <div class="tips">
+    <div>
+      <h2>On a tablet</h2>
+      <p>Tap full screen (8). On an iPad, Safari&rsquo;s Share &rsaquo; Add to Home Screen opens the viewer like an app, with no browser bars.</p>
+    </div>
+    <div>
+      <h2>Hours and links</h2>
+      <p>Frames run 6 AM to 8 PM PDT, while the sun is at least 5&deg; up. The address bar link keeps your exact view: paste it into a review comment.</p>
+    </div>
+    <p class="keys"><b>Keyboard:</b> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> hour &middot; <kbd>Space</kbd> play &middot; <kbd>V</kbd> view &middot; <kbd>S</kbd> swipe &middot; <kbd>R</kbd> No Rail / With Rail &middot; <kbd>F</kbd> full screen</p>
+  </div>
+
+  <div class="foot">
+    <div><b>Draft for client review</b> &middot; December 2026<br>Design shown: Pre-Final Preferred Alternative</div>
+    <div class="r">Questions: <b>Wayne Sullivan</b>, Parametrix<br><a href="mailto:wsullivan@parametrix.com">wsullivan@parametrix.com</a></div>
+  </div>
+
+</div>
+</body>
+</html>

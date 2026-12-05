@@ -36,6 +36,10 @@ button { cursor: pointer; }
 .bar-titles { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.22); }
 .bar-titles h1 { font-size: 19px; color: #fff; }
 .bar-titles p { font-size: 13.5px; color: var(--soft); margin-top: 2px; }
+.bar-link { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 20px; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s; }
+.bar-link-type { font-size: 11px; font-weight: 800; letter-spacing: .8px; color: var(--soft); }
+.bar-link:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+@media (pointer: coarse) { .bar-link { padding: 10px 16px; } }
 
 /* ---------- viewer layout ---------- */
 .viewer { max-width: 1640px; margin: 0 auto; padding: 16px 24px 10px; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); background: var(--bg); -webkit-user-select: none; user-select: none; }
@@ -251,7 +255,8 @@ html.immersive .controls { padding: 8px 14px; }
 @media (max-width: 760px) {
   .bar { padding: 10px 16px; }
   .bar-logo { width: 120px; }
-  .bar-titles { padding-left: 0; border-left: 0; flex-basis: 100%; }
+  .bar-titles { padding-left: 0; border-left: 0; flex-basis: 100%; order: 2; }
+  .bar-link { padding: 6px 12px; font-size: 13px; }
   .bar-titles h1 { font-size: 17px; }
   .viewer { padding: 12px 12px 8px; }
   .toprow, .pickers { flex-direction: column; align-items: stretch; }

@@ -17,6 +17,10 @@ Viewers can:
 
 The address bar keeps the current view (`#view=north&day=winter-solstice&t=1500&rail=with-rail&swipe=0`), so a copied link opens on that exact frame.
 
+## Viewer guide
+
+`Hylebos-Creek-Shadow-Study-Viewer-Guide.pdf` is a one-page how-to for reviewers, linked from the **Viewer guide** button in the page header. Its source is in `guide-src/`: edit `guide.html` (and replace `viewer-crop.jpg` with a fresh screenshot of the viewer if the controls change), then run `python make-pdf.py` there to rebuild the PDF.
+
 ## On a tablet
 
 The page is built to be used full screen on an iPad or Android tablet, ideally in landscape:
@@ -35,6 +39,7 @@ tdle-hylebos-shadow-study/
 ├── update-frames.ps1    rebuilds frames.js from the frames folders
 ├── index.html, viewer.js, viewer.css
 ├── manifest.webmanifest, icons/   home-screen app settings and icon
+├── Hylebos-Creek-Shadow-Study-Viewer-Guide.pdf, guide-src/   one-page viewer guide and its source
 └── frames/
     ├── south/                         Shadow Study 5
     │   ├── vernal-equinox/    no-rail/   with-rail/
