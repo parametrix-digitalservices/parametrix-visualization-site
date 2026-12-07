@@ -48,6 +48,7 @@ h1 { font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 22pt; line-
 .tips { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20pt; row-gap: 6pt; margin-top: 8pt; padding-top: 8pt; border-top: .75pt solid var(--rule); }
 .tips h2 { font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 11pt; margin: 0 0 3pt; }
 .tips p { margin: 0; font-size: 10.5pt; }
+.nw { white-space: nowrap; }
 kbd { display: inline-block; min-width: 13pt; padding: 0 3pt; border: .75pt solid #BBB; border-bottom-width: 1.5pt; border-radius: 2.5pt; font-family: 'Assistant', sans-serif; font-weight: 700; font-size: 8.5pt; line-height: 1.35; text-align: center; background: #fff; }
 .keys { grid-column: 1 / -1; margin: 0; font-size: 10.5pt; }
 .keys kbd { margin: 0 1pt; }
@@ -93,7 +94,7 @@ kbd { display: inline-block; min-width: 13pt; padding: 0 3pt; border: .75pt soli
   <div class="steps">
     <ol>
       <li><span class="n">1</span><div><b>Pick a view:</b> south or north of the crossing.</div></li>
-      <li><span class="n">2</span><div><b>Pick a day.</b> The summer solstice (Jun 21) is ready for review; the other dates will follow.</div></li>
+      <li><span class="n">2</span><div><b>Pick a day:</b> either equinox or either solstice.</div></li>
       <li><span class="n">3</span><div><b>Drag the divider:</b> No Rail left, With Rail right.</div></li>
       <li><span class="n">4</span><div><b>Swipe compare</b> turns the divider off or on.</div></li>
     </ol>
@@ -112,7 +113,7 @@ kbd { display: inline-block; min-width: 13pt; padding: 0 3pt; border: .75pt soli
     </div>
     <div>
       <h2>Hours and links</h2>
-      <p>Frames run 6 AM to 8 PM PDT, while the sun is at least 5&deg; up. The address bar link keeps your exact view: paste it into a review comment.</p>
+      <p>Sun at least 5&deg; up: <span class="nw">8 AM&ndash;6 PM</span> at the equinoxes, <span class="nw">6 AM&ndash;8 PM</span> in June, <span class="nw">9 AM&ndash;3 PM</span> in December. Paste the address bar link into a comment to share a view.</p>
     </div>
     <p class="keys"><b>Keyboard:</b> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> hour &middot; <kbd>Space</kbd> play &middot; <kbd>V</kbd> view &middot; <kbd>S</kbd> swipe &middot; <kbd>R</kbd> No Rail / With Rail &middot; <kbd>F</kbd> full screen</p>
   </div>

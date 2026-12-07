@@ -2,42 +2,42 @@
    Each list holds file names inside frames/<view>/<day>/<condition>/. The time is read from the file name.
    An entry can also be { "file": "name.jpg", "time": "14:00" } to set the time by hand.
    The version changes on every rebuild so browsers fetch replaced frames instead of showing old copies. */
-window.SHADOW_FRAMES_VERSION = "20261205-212855";
+window.SHADOW_FRAMES_VERSION = "20261207-164722";
 window.SHADOW_FRAMES = {
   "north": {
     "autumnal-equinox": {
-      "no-rail": [],
-      "with-rail": []
+      "no-rail": ["Hylebos_North_Study6_NoRail_2026-09-22_0800PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_0900PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1000PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1100PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1200PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1300PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1400PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1500PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1600PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1700PDT.jpg", "Hylebos_North_Study6_NoRail_2026-09-22_1800PDT.jpg"],
+      "with-rail": ["Hylebos_North_Study6_WithRail_2026-09-22_0800PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_0900PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1000PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1100PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1200PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1300PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1400PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1500PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1600PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1700PDT.jpg", "Hylebos_North_Study6_WithRail_2026-09-22_1800PDT.jpg"]
     },
     "summer-solstice": {
       "no-rail": ["Hylebos_North_Study6_NoRail_2026-06-21_0600PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_0700PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_0800PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_0900PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1000PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1100PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1200PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1300PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1400PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1500PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1600PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1700PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1800PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_1900PDT.jpg", "Hylebos_North_Study6_NoRail_2026-06-21_2000PDT.jpg"],
       "with-rail": ["Hylebos_North_Study6_WithRail_2026-06-21_0600PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_0700PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_0800PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_0900PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1000PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1100PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1200PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1300PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1400PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1500PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1600PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1700PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1800PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_1900PDT.jpg", "Hylebos_North_Study6_WithRail_2026-06-21_2000PDT.jpg"]
     },
     "vernal-equinox": {
-      "no-rail": [],
-      "with-rail": []
+      "no-rail": ["Hylebos_North_Study6_NoRail_2026-03-20_0800PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_0900PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1000PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1100PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1200PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1300PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1400PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1500PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1600PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1700PDT.jpg", "Hylebos_North_Study6_NoRail_2026-03-20_1800PDT.jpg"],
+      "with-rail": ["Hylebos_North_Study6_WithRail_2026-03-20_0800PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_0900PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1000PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1100PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1200PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1300PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1400PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1500PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1600PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1700PDT.jpg", "Hylebos_North_Study6_WithRail_2026-03-20_1800PDT.jpg"]
     },
     "winter-solstice": {
-      "no-rail": [],
-      "with-rail": []
+      "no-rail": ["Hylebos_North_Study6_NoRail_2026-12-21_0900PST.jpg", "Hylebos_North_Study6_NoRail_2026-12-21_1000PST.jpg", "Hylebos_North_Study6_NoRail_2026-12-21_1100PST.jpg", "Hylebos_North_Study6_NoRail_2026-12-21_1200PST.jpg", "Hylebos_North_Study6_NoRail_2026-12-21_1300PST.jpg", "Hylebos_North_Study6_NoRail_2026-12-21_1400PST.jpg", "Hylebos_North_Study6_NoRail_2026-12-21_1500PST.jpg"],
+      "with-rail": ["Hylebos_North_Study6_WithRail_2026-12-21_0900PST.jpg", "Hylebos_North_Study6_WithRail_2026-12-21_1000PST.jpg", "Hylebos_North_Study6_WithRail_2026-12-21_1100PST.jpg", "Hylebos_North_Study6_WithRail_2026-12-21_1200PST.jpg", "Hylebos_North_Study6_WithRail_2026-12-21_1300PST.jpg", "Hylebos_North_Study6_WithRail_2026-12-21_1400PST.jpg", "Hylebos_North_Study6_WithRail_2026-12-21_1500PST.jpg"]
     }
   },
   "south": {
     "autumnal-equinox": {
-      "no-rail": [],
-      "with-rail": []
+      "no-rail": ["Hylebos_South_Study5_NoRail_2026-09-22_0800PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_0900PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1000PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1100PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1200PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1300PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1400PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1500PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1600PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1700PDT.jpg", "Hylebos_South_Study5_NoRail_2026-09-22_1800PDT.jpg"],
+      "with-rail": ["Hylebos_South_Study5_WithRail_2026-09-22_0800PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_0900PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1000PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1100PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1200PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1300PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1400PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1500PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1600PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1700PDT.jpg", "Hylebos_South_Study5_WithRail_2026-09-22_1800PDT.jpg"]
     },
     "summer-solstice": {
       "no-rail": ["Hylebos_South_Study5_NoRail_2026-06-21_0600PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_0700PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_0800PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_0900PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1000PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1100PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1200PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1300PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1400PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1500PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1600PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1700PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1800PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_1900PDT.jpg", "Hylebos_South_Study5_NoRail_2026-06-21_2000PDT.jpg"],
       "with-rail": ["Hylebos_South_Study5_WithRail_2026-06-21_0600PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_0700PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_0800PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_0900PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1000PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1100PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1200PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1300PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1400PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1500PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1600PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1700PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1800PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_1900PDT.jpg", "Hylebos_South_Study5_WithRail_2026-06-21_2000PDT.jpg"]
     },
     "vernal-equinox": {
-      "no-rail": [],
-      "with-rail": []
+      "no-rail": ["Hylebos_South_Study5_NoRail_2026-03-20_0800PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_0900PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1000PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1100PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1200PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1300PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1400PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1500PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1600PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1700PDT.jpg", "Hylebos_South_Study5_NoRail_2026-03-20_1800PDT.jpg"],
+      "with-rail": ["Hylebos_South_Study5_WithRail_2026-03-20_0800PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_0900PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1000PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1100PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1200PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1300PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1400PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1500PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1600PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1700PDT.jpg", "Hylebos_South_Study5_WithRail_2026-03-20_1800PDT.jpg"]
     },
     "winter-solstice": {
-      "no-rail": [],
-      "with-rail": []
+      "no-rail": ["Hylebos_South_Study5_NoRail_2026-12-21_0900PST.jpg", "Hylebos_South_Study5_NoRail_2026-12-21_1000PST.jpg", "Hylebos_South_Study5_NoRail_2026-12-21_1100PST.jpg", "Hylebos_South_Study5_NoRail_2026-12-21_1200PST.jpg", "Hylebos_South_Study5_NoRail_2026-12-21_1300PST.jpg", "Hylebos_South_Study5_NoRail_2026-12-21_1400PST.jpg", "Hylebos_South_Study5_NoRail_2026-12-21_1500PST.jpg"],
+      "with-rail": ["Hylebos_South_Study5_WithRail_2026-12-21_0900PST.jpg", "Hylebos_South_Study5_WithRail_2026-12-21_1000PST.jpg", "Hylebos_South_Study5_WithRail_2026-12-21_1100PST.jpg", "Hylebos_South_Study5_WithRail_2026-12-21_1200PST.jpg", "Hylebos_South_Study5_WithRail_2026-12-21_1300PST.jpg", "Hylebos_South_Study5_WithRail_2026-12-21_1400PST.jpg", "Hylebos_South_Study5_WithRail_2026-12-21_1500PST.jpg"]
     }
   }
 };

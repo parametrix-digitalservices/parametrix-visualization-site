@@ -72,9 +72,9 @@ Renders cover all 24 hours. The page shows only the hours when the sun is at lea
 | Autumnal equinox · Sep 22 | 8 AM – 6 PM PDT | 11 | 6:57 AM / 7:07 PM |
 | Winter solstice · Dec 21 | 9 AM – 3 PM PST | 7 | 7:54 AM / 4:22 PM |
 
-The summer solstice renders confirm the cut-off in both views: 9 PM (sun 0.4° up) is black, while 6 AM (5.8°) and 8 PM (9.2°) are dim but show sunlight on the treetops.
+The renders confirm the cut-off on every date: the hour just outside each window averages under 2 (out of 255) and is effectively black, while the first and last hours inside it are dim but show sunlight on the treetops.
 
-Posted now: the summer solstice for both views, from the revised **Shadow Study 5** (south) and **Shadow Study 6** (north), Pre-Final Preferred Alt.
+Posted now: all four days for both views, from **Shadow Study 5** (south) and **Shadow Study 6** (north), Pre-Final Preferred Alt. The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
 
 ### Times in file names
 
@@ -100,4 +100,4 @@ A day with no frames for the current view is dimmed (and says "not posted" on wi
 
 ## Repo size
 
-The summer solstice is 30 frames and about 28 MB per view. Both views across all four days come to 176 frames, roughly 170 MB. Git keeps every version ever committed, so overwrite frames only when they've really changed.
+Both views across all four days are 176 frames, about 145 MB (summer is 30 frames per view; the equinoxes 22 and winter 14). Git keeps every version ever committed, so overwrite frames only when they've really changed.
