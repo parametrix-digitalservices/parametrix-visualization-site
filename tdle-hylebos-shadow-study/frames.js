@@ -2,7 +2,7 @@
    Each list holds file names inside frames/<view>/<day>/<condition>/. The time is read from the file name.
    An entry can also be { "file": "name.jpg", "time": "14:00" } to set the time by hand.
    The version changes on every rebuild so browsers fetch replaced frames instead of showing old copies. */
-window.SHADOW_FRAMES_VERSION = "20261208-191640";
+window.SHADOW_FRAMES_VERSION = "20261208-193622";
 window.SHADOW_FRAMES = {
   "north": {
     "autumnal-equinox": {

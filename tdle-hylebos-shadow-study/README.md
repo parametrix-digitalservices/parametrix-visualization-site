@@ -74,7 +74,7 @@ Renders cover all 24 hours. The page shows only the hours when the sun is at lea
 
 The renders confirm the cut-off on every date: the hour just outside each window averages under 2 (out of 255) and is effectively black, while the first and last hours inside it are dim but show sunlight on the treetops.
 
-Posted now: all four days for both views, Pre-Final Preferred Alt. **WSDOT** (`south` folder): Shadow Study 7 for the summer solstice, Shadow Study 5 for the other three days. Study 7 is a different camera from Study 5 (closer, looking along the creek), so the WSDOT view changes angle between June and the other days until those are re-rendered from the Study 7 camera. **PTOI** (`north` folder): Shadow Study 6 for all four days. The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
+Posted now: all four days for both views, Pre-Final Preferred Alt. **WSDOT** (`south` folder): Shadow Study 7 for the summer solstice, Shadow Study 5 for the other three days. Study 7 is a different camera from Study 5 (closer, looking along the creek), so the WSDOT view changes angle between June and the other days until those are re-rendered from the Study 7 camera. **PTOI** (`north` folder): Shadow Study 6 for all four days (summer solstice re-rendered Dec 8 with vegetation updates). The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
 
 ### Times in file names
 
