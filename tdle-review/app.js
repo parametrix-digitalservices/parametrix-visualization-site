@@ -84,6 +84,33 @@
     for (var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) >>> 0;
     return AVATAR[n % AVATAR.length];
   }
+  // Turn web addresses in a note into links. Builds DOM nodes (never HTML), and only http/https links.
+  var LINK_RE = /\b((?:https?:\/\/|www\.)[^\s<>"]+)/gi;
+  function linkify(text) {
+    var frag = document.createDocumentFragment(), last = 0, m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(text))) {
+      var raw = m[1], trail = '';
+      // leave sentence punctuation (and an unmatched closing bracket) outside the link
+      while (raw.length) {
+        var ch = raw.charAt(raw.length - 1);
+        if (/[.,;:!?'*]/.test(ch) || (ch === ')' && raw.split('(').length < raw.split(')').length) ||
+            (ch === ']' && raw.split('[').length < raw.split(']').length)) { trail = ch + trail; raw = raw.slice(0, -1); }
+        else break;
+      }
+      var href = /^www\./i.test(raw) ? 'https://' + raw : raw;
+      var ok = false;
+      try { var u = new URL(href); ok = (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname; } catch (e) {}
+      if (!ok || !raw) continue;
+      if (m.index > last) frag.append(text.slice(last, m.index));
+      frag.append(h('a', { href: href, target: '_blank', rel: 'noopener noreferrer nofollow', text: raw }));
+      if (trail) frag.append(trail);
+      last = m.index + m[1].length;
+    }
+    if (last < text.length) frag.append(text.slice(last));
+    return frag;
+  }
+
   function nameKey(n) { return String(n || '').trim().toLowerCase(); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
@@ -504,7 +531,9 @@
         if (v.markers) v.markers.hidden = true;
         if (vimeo) {
           // keep Vimeo's own message visible (it explains privacy problems) and add what to check
-          playerCol.insertBefore(h('p', { class: 'notes warn', text: "The Vimeo player couldn't be set up. Check the link in config.js, and that the video's Vimeo embed settings allow parametrix-digitalservices.github.io. Notes still work, but without timecodes." }), player.nextSibling);
+          playerCol.insertBefore(h('p', { class: 'notes warn', text: "The Vimeo player couldn't be set up. Check the link in config.js" +
+            (vimeo.hash ? '' : ' (if the video is Unlisted on Vimeo, the link must include the code after the second slash, e.g. vimeo.com/123456789/abcdef1234)') +
+            ", and that the video's Vimeo embed settings allow parametrix-digitalservices.github.io. Notes still work, but without timecodes." }), player.nextSibling);
         } else {
           vid.remove();
           player.append(placeholder(title, "This video couldn't be loaded. Check that the file exists:", cfg.src));
@@ -833,7 +862,7 @@
       body.append(h('button', { class: 'tc-chip', type: 'button', title: 'Jump to ' + (x.timecode || fmtTime(x.seconds)),
         text: fmtTime(x.seconds), onclick: function () { seek(v, x.seconds, old && x.version); } }));
     }
-    body.append(x.comment);
+    body.append(linkify(x.comment));
     var foot = h('div', { class: 'c-foot' },
       old ? h('span', { class: 'chip', text: 'on ' + x.version }) : null,
       done ? h('span', { class: 'chip done-chip', text: '✓ ' + x.status }) : null,
