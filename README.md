@@ -12,7 +12,7 @@ deployed exactly as it sits.
 | `/photo-simulations/` | Camera-matched photo simulations, with before/after sliders |
 | `/visualization-twin/` | Visualization Twin development, demo video and traffic-model explainer |
 | `/tdle-review/` | Password-protected draft review page for the TDLE flyover video (not linked from the site; see `tdle-review/README.md`) |
-| `/tdle-hylebos-shadow-study/` | TDLE Hylebos Creek shadow study: hourly frames for four days from south and north views, No Rail / With Rail, tablet-friendly (not linked from the site; see `tdle-hylebos-shadow-study/README.md`) |
+| `/tdle-hylebos-shadow-study/` | TDLE Hylebos Creek shadow study: hourly frames for four days from the WSDOT and PTOI views, No Rail / With Rail, tablet-friendly (not linked from the site; see `tdle-hylebos-shadow-study/README.md`) |
 
 SnapStreets is described on the overview page; it does not have its own page yet.
 

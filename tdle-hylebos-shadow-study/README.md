@@ -1,6 +1,6 @@
 # TDLE Hylebos Creek shadow study
 
-Hour-by-hour shadow frames of Hylebos Creek, with and without the light rail, from two camera views (south and north) for four days of the year. It isn't linked from the rest of the site; share the link directly.
+Hour-by-hour shadow frames of Hylebos Creek, with and without the light rail, from two camera views (WSDOT and PTOI) for four days of the year. It isn't linked from the rest of the site; share the link directly.
 
 **Page:** `https://parametrix-digitalservices.github.io/parametrix-visualization-site/tdle-hylebos-shadow-study/`
 
@@ -8,14 +8,14 @@ Viewers can:
 
 | Control | What it does |
 |---|---|
-| **South view / North view** | The two camera positions. South (Shadow Study 5) is the default; north is Shadow Study 6. Switching keeps the day, time and comparison mode (or press V). |
+| **WSDOT / PTOI** | The two camera views. WSDOT is the default. Switching keeps the day, time and comparison mode (or press V). |
 | **Day buttons** | Vernal equinox, summer solstice (the default), autumnal equinox, winter solstice. Switching days keeps the same time when that day has it. |
 | **Time slider** | Press or drag anywhere along it, including the hour labels. The time shown is read from each file name. Play runs through the day; ← → step one frame. |
 | **No Rail / With Rail switch** | Flips between the two conditions at the same time of day (or press R). |
 | **Swipe compare** | Shows both at once with a divider; press or drag anywhere on the picture to move it (or press S). The page opens in this view; tap the switch or press S for the full-frame flip. |
 | **Full screen** | Hides the page header and fits the viewer to the screen, for meetings and tablets (or press F). |
 
-The address bar keeps the current view (`#view=north&day=winter-solstice&t=1500&rail=with-rail&swipe=0`), so a copied link opens on that exact frame.
+The address bar keeps the current view (`#view=north&day=winter-solstice&t=1500&rail=with-rail&swipe=0`, where `south` is the WSDOT view and `north` the PTOI view), so a copied link opens on that exact frame.
 
 ## Viewer guide
 
@@ -41,19 +41,19 @@ tdle-hylebos-shadow-study/
 ├── manifest.webmanifest, icons/   home-screen app settings and icon
 ├── Hylebos-Creek-Shadow-Study-Viewer-Guide.pdf, guide-src/   one-page viewer guide and its source
 └── frames/
-    ├── south/                         Shadow Study 5
+    ├── south/                         WSDOT view: Shadow Study 7 (summer), Shadow Study 5 (other days)
     │   ├── vernal-equinox/    no-rail/   with-rail/
     │   ├── summer-solstice/   no-rail/   with-rail/
     │   ├── autumnal-equinox/  no-rail/   with-rail/
     │   └── winter-solstice/   no-rail/   with-rail/
-    └── north/                         Shadow Study 6
+    └── north/                         PTOI view: Shadow Study 6
         └── (same four days)
 ```
 
 ## Posting frames
 
 1. Export each frame as **JPG** (browsers can't show EXR or TIFF, and the 4K PNGs from After Effects are about 20 MB each). About **2560 px wide at quality 85** keeps each frame near 1 MB. Both conditions should be the same size and framing so the switch lines up.
-2. Copy only the **daylight** frames into the matching `frames/<south or north>/<day>/<no-rail or with-rail>/` folder (see the hours below). Night frames would be hidden anyway, but they'd still add to the repository. When replacing frames, delete the old ones from the folder first.
+2. Copy only the **daylight** frames into the matching `frames/<south or north>/<day>/<no-rail or with-rail>/` folder (`south` = WSDOT, `north` = PTOI; see the hours below). Night frames would be hidden anyway, but they'd still add to the repository. When replacing frames, delete the old ones from the folder first.
 3. In this folder, run:
    ```
    powershell -ExecutionPolicy Bypass -File .\update-frames.ps1
@@ -74,13 +74,13 @@ Renders cover all 24 hours. The page shows only the hours when the sun is at lea
 
 The renders confirm the cut-off on every date: the hour just outside each window averages under 2 (out of 255) and is effectively black, while the first and last hours inside it are dim but show sunlight on the treetops.
 
-Posted now: all four days for both views, from **Shadow Study 5** (south) and **Shadow Study 6** (north), Pre-Final Preferred Alt. The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
+Posted now: all four days for both views, Pre-Final Preferred Alt. **WSDOT** (`south` folder): Shadow Study 7 for the summer solstice, Shadow Study 5 for the other three days. Study 7 is a different camera from Study 5 (closer, looking along the creek), so the WSDOT view changes angle between June and the other days until those are re-rendered from the Study 7 camera. **PTOI** (`north` folder): Shadow Study 6 for all four days. The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
 
 ### Times in file names
 
 The page reads the time from each file name, so frames can be named however the render comes out, as long as the time is in there. All of these read correctly:
 
-`Hylebos_South_Study5_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
+`Hylebos_South_Study7_NoRail_2026-06-21_1400PDT.jpg` (the names used now) · `Hylebos_NoRail_0600.jpg` · `Hylebos_NoRail_06-00.jpg` · `Hylebos_NoRail_14h30.jpg` · `Hylebos_NoRail_6AM.jpg` · `Hylebos_WithRail_Jun21_1400.jpg` · `Shadow_2026-06-21_14-00.jpg`
 
 - When a name has more than one number that looks like a time (a date, say), the **last** one wins, and one written with AM/PM wins over a 24-hour one.
 - A trailing frame number from the render queue (`….0000.jpg`) is ignored.
@@ -93,8 +93,8 @@ A day with no frames for the current view is dimmed (and says "not posted" on wi
 
 - **`timeFormat`**: `"12h"` (2:00 PM) or `"24h"` (14:00).
 - **`tz`** on each day: optional label after the time, e.g. `"PDT"` for the summer and equinox days and `"PST"` for the winter solstice.
-- **`views`**: the camera views, in button order. `id` is the folder under `frames/`; `name` is the button label.
-- **`defaultView`**, **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (south view, summer solstice, swipe compare).
+- **`views`**: the camera views, in button order. `id` is the folder under `frames/`; `name` is the button label; `fullName` is used on the picture's label and in messages.
+- **`defaultView`**, **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (WSDOT view, summer solstice, swipe compare).
 - **`playSeconds`**: how long each frame stays up during Play.
 - **`passwordHash`**: blank means no password. To reuse the TDLE review page's password, copy its `passwordHash` from `../tdle-review/config.js` and leave `passwordSalt` as `"tdle-review:"`. Like the review page, it's a courtesy lock: the repository is public, so the frames themselves can be browsed on github.com.
 

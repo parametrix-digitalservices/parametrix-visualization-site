@@ -201,16 +201,17 @@
     });
     return best;
   }
-  function where() {           // "the north view on the vernal equinox (Mar 20)"
+  function vname(v) { return v.fullName || v.name; }
+  function where() {           // "the PTOI view on the vernal equinox (Mar 20)"
     var d = DAY[state.day], v = VIEW[state.view];
-    return (MULTI ? 'the ' + v.name.toLowerCase() + ' on ' : '') + 'the ' + d.name.toLowerCase() + ' (' + d.date + ')';
+    return (MULTI ? 'the ' + vname(v) + ' on ' : '') + 'the ' + d.name.toLowerCase() + ' (' + d.date + ')';
   }
 
   /* ---------- rendering ---------- */
   function setImg(img, entry, f, cond) {
     if (!entry) { img.removeAttribute('src'); delete img.dataset.want; return; }
     var d = DAY[state.day], v = VIEW[state.view];
-    img.alt = (C.title ? C.title.replace(/\s*shadow study\s*$/i, '') + ', ' : '') + (MULTI ? v.name + ', ' : '') + cond.label + ', ' + f.label + ', ' + d.name + ' (' + d.date + ')';
+    img.alt = (C.title ? C.title.replace(/\s*shadow study\s*$/i, '') + ', ' : '') + (MULTI ? vname(v) + ', ' : '') + cond.label + ', ' + f.label + ', ' + d.name + ' (' + d.date + ')';
     if (img.dataset.want === entry.url) return;
     img.dataset.want = entry.url;
     var c = load(entry.url);
@@ -276,7 +277,7 @@
     el.roTz.textContent = f && f.min != null && d.tz ? d.tz : '';
     el.roCount.textContent = f ? 'Frame ' + (state.idx + 1) + ' of ' + n : '';
     el.stampTime.textContent = f ? f.label + (f.min != null && d.tz ? ' ' + d.tz : '') : '';
-    el.stampDay.textContent = (MULTI ? v.name + ' · ' : '') + d.name + ' · ' + d.date;
+    el.stampDay.textContent = (MULTI ? vname(v) + ' · ' : '') + d.name + ' · ' + d.date;
 
     if (f) {
       setImg(el.imgOff, f.off, f, OFF);
@@ -480,7 +481,7 @@
       b.type = 'button';
       b.className = 'view-btn';
       b.dataset.view = v.id;
-      b.title = v.name + ' (V)';
+      b.title = vname(v) + ' (V)';
       b.innerHTML = VIEW_ICON + '<span>' + esc(v.name) + '</span>';
       b.addEventListener('click', function () { setView(v.id); });
       el.views.appendChild(b);

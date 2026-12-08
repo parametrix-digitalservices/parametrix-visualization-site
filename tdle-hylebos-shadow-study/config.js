@@ -7,13 +7,14 @@ window.SHADOW_CONFIG = {
   subtitle: "Sound Transit · Tacoma Dome Link Extension",
 
   /* One or two sentences shown under the viewer. Set to "" to hide. */
-  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the south or north view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds.",
+  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the WSDOT or PTOI view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds.",
 
-  /* Camera views, in the order the buttons appear. "id" is the top folder under frames/.
+  /* Camera views, in the order the buttons appear. "id" is the top folder under frames/ (and the #view= in links).
+     name: the button label. fullName: used on the picture's label and in messages.
      note: which render set the view comes from. It isn't shown on the page; it's here for your records. */
   views: [
-    { id: "south", name: "South view", note: "Shadow Study 5" },
-    { id: "north", name: "North view", note: "Shadow Study 6" }
+    { id: "south", name: "WSDOT", fullName: "WSDOT view", note: "Summer solstice: Shadow Study 7. Other days: Shadow Study 5" },
+    { id: "north", name: "PTOI",  fullName: "PTOI view",  note: "Shadow Study 6" }
   ],
   defaultView: "south",
 
