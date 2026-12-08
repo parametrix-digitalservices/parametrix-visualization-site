@@ -53,7 +53,7 @@ window.REVIEW_CONFIG = {
     { id: "fw-fife",       title: "Federal Way to Fife",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251172427", frameAt: "", poster: "media/stills/fw-fife.jpg", notes: "" },
     { id: "fife-td",       title: "Fife to Tacoma Dome",                   version: "Draft 1", updated: "2026-11-29", src: "https://vimeo.com/1251173189", frameAt: "", poster: "media/stills/fife-td.jpg", notes: "" },
     { id: "closing",       title: "Closing",                               version: "Draft 1", updated: "2026-11-23", src: "media/clips/TDLE_EndCard_001.mp4",  frameAt: "", poster: "", notes: "" },
-    { id: "bonus-train-river", bonus: true, title: "Inside view from train over Puyallup River", version: "Draft 1", updated: "2026-12-01", src: "media/clips/in-train-over-river_001.mp4", frameAt: "29", poster: "", notes: "" }
+    { id: "bonus-train-river", bonus: true, title: "Inside view from train over Puyallup River", version: "Draft 2", updated: "2026-12-08", src: "media/clips/in-train-over-river_002.mp4", frameAt: "33", poster: "", notes: "" }
   ],
 
   /* MUSIC — options to compare. Same rules for id/src. "tags" is free text (mood, tempo, library). */
