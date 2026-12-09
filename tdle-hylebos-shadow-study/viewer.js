@@ -466,6 +466,8 @@
     el.swipeBtn = $('btn-swipe'); el.swipe = $('swipe-range'); el.hit = $('swipe-hit');
     el.roTime = $('ro-time'); el.roTz = $('ro-tz'); el.roCount = $('ro-count');
     el.stampTime = $('stamp-time'); el.stampDay = $('stamp-day');
+    var disc = $('disclaimer');
+    if (disc && typeof C.disclaimer === 'string') { disc.textContent = C.disclaimer; disc.hidden = !C.disclaimer.trim(); }
 
     $('title').textContent = C.title || '';
     $('subtitle').textContent = C.subtitle || '';

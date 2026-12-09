@@ -9,6 +9,9 @@ window.SHADOW_CONFIG = {
   /* One or two sentences shown under the viewer. Set to "" to hide. */
   intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the WSDOT or PTOI view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds.",
 
+  /* Red notice laid over the bottom of every frame. Set to "" to remove it. */
+  disclaimer: "PRELIMINARY SUBJECT TO REVISION",
+
   /* Camera views, in the order the buttons appear. "id" is the top folder under frames/ (and the #view= in links).
      name: the button label. fullName: used on the picture's label and in messages.
      note: which render set the view comes from. It isn't shown on the page; it's here for your records. */

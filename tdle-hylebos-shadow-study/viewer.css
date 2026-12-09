@@ -86,7 +86,7 @@ button { cursor: pointer; }
 
 /* ---------- stage ---------- */
 .stage-wrap { display: flex; justify-content: center; margin: 14px 0 12px; }
-.stage { position: relative; margin: 0; width: min(100%, var(--maxw, 100%)); aspect-ratio: var(--ar); background: #0E0E0E; overflow: hidden; touch-action: pan-y; box-shadow: 0 0 0 1px var(--rule); }
+.stage { position: relative; margin: 0; width: min(100%, var(--maxw, 100%)); aspect-ratio: var(--ar); container-type: inline-size; background: #0E0E0E; overflow: hidden; touch-action: pan-y; box-shadow: 0 0 0 1px var(--rule); }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; -webkit-touch-callout: none; transition: filter .2s; }
 .frame:not([src]) { visibility: hidden; }
 .stage.waiting .frame { filter: brightness(.72); }
@@ -113,6 +113,15 @@ button { cursor: pointer; }
 .stamp b { font-family: var(--font-head); font-size: 19px; font-weight: 700; white-space: nowrap; }
 .stamp span { font-size: 13px; color: #DCDCDC; }
 .stamp:empty, .stage.blank .stamp, .stage.blank .tag { display: none; }
+/* Disclaimer: red notice over the bottom right of the frame, opposite the time stamp and above the swipe divider.
+   On a narrow picture it becomes a centered strip along the bottom edge and the stamp sits just above it. */
+.disclaimer { position: absolute; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; height: var(--stamp-h, 42px); padding: 0 14px; background: rgba(18,18,18,.82); color: #FF5136; font-family: var(--font-body); font-size: 15px; font-weight: 800; letter-spacing: 1.3px; line-height: 1; white-space: nowrap; pointer-events: none; }
+.disclaimer[hidden], .stage.blank .disclaimer { display: none; }
+@container (max-width: 680px) {
+  .disclaimer { left: 0; justify-content: center; height: 22px; padding: 0 8px; font-size: 12px; letter-spacing: 1px; }
+  .disclaimer:not([hidden]) ~ .msg { padding-bottom: 30px; }
+  .stage:has(.disclaimer:not([hidden])) .stamp { bottom: 22px; }
+}
 
 .msg { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--soft); font-size: 17px; pointer-events: none; }
 .msg b { display: block; font-family: var(--font-head); font-size: 22px; color: var(--ink); margin-bottom: 6px; }
