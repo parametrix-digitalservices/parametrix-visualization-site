@@ -34,7 +34,23 @@ window.SHADOW_CONFIG = {
   ],
   defaultDay: "summer-solstice",
 
-  /* The two conditions. "id" is the folder name inside each day's folder. */
+  /* Growth stages, in the order the buttons appear. "id" is a folder inside a day's folder:
+       frames/<view>/<day>/<stage>/<no-rail or with-rail>/
+     name and sub: the button's two lines. fullName: used on the picture's label and in messages.
+     A day with no stage folders shows its own no-rail / with-rail frames, and the growth buttons are dimmed for it.
+     A stage with only one condition (only with-rail, say) borrows the other from the day's own folder.
+     The buttons stay hidden until frames are posted for at least one stage (showWhenEmpty: true shows them anyway). */
+  growth: {
+    stages: [
+      { id: "10-year", name: "10 yr", sub: "growth", fullName: "10-year growth" },
+      { id: "20-year", name: "20 yr", sub: "growth", fullName: "20-year growth" },
+      { id: "50-year", name: "50 yr", sub: "growth", fullName: "50-year growth" }
+    ],
+    defaultStage: "10-year",
+    showWhenEmpty: false
+  },
+
+  /* The two conditions. "id" is the folder name inside each day's folder (or stage folder). */
   conditions: {
     off: { id: "no-rail",   label: "No Rail" },
     on:  { id: "with-rail", label: "With Rail" }

@@ -1,5 +1,6 @@
 /* Frame list, made by update-frames.ps1. Rebuild it after adding, replacing or renaming frames.
-   Each list holds file names inside frames/<view>/<day>/<condition>/. The time is read from the file name.
+   Each list holds file names inside frames/<view>/<day>/<condition>/, or frames/<view>/<day>/<stage>/<condition>/
+   for a growth stage. The time is read from the file name.
    An entry can also be { "file": "name.jpg", "time": "14:00" } to set the time by hand.
    The version changes on every rebuild so browsers fetch replaced frames instead of showing old copies. */
 window.SHADOW_FRAMES_VERSION = "20261209-212254";

@@ -13,6 +13,10 @@
   var CONDS = C.conditions || {};
   var OFF = CONDS.off || { id: 'no-rail', label: 'No Rail' };
   var ON = CONDS.on || { id: 'with-rail', label: 'With Rail' };
+  var GROW = C.growth || {};
+  var STAGES = (GROW.stages || []).filter(function (s) { return s && s.id; });
+  var STAGE = {};
+  STAGES.forEach(function (s) { STAGE[s.id] = s; });
   var H24 = C.timeFormat === '24h';
   var PLAY_MS = Math.max(150, (Number(C.playSeconds) || 0.8) * 1000);
   var NS = 'shadow:' + location.pathname.replace(/index\.html$/, '') + ':';
@@ -89,24 +93,32 @@
   function hhmm(min) { return pad(Math.floor(min / 60)) + pad(min % 60); }
 
   /* ---------- frame lists ---------- */
-  function frameUrl(view, day, cond, file) {
+  function frameUrl(view, day, stage, cond, file) {
     file = String(file);
     if (/^(https?:)?\/\//.test(file)) return file;
-    var parts = (view ? [view] : []).concat([day, cond], file.split('/'));
+    var parts = (view ? [view] : []).concat([day], stage ? [stage] : [], [cond], file.split('/'));
     return 'frames/' + parts.map(encodeURIComponent).join('/') + (VERSION ? '?v=' + encodeURIComponent(VERSION) : '');
   }
-  function buildDay(viewId, dayId) {
+  function filled(a) { return Array.isArray(a) && a.length > 0; }
+  // stageId "" = the day's own frames; otherwise a growth stage folder inside the day
+  function buildDay(viewId, dayId, stageId) {
     var src = viewId ? (F[viewId] || {}) : F;
-    var lists = src[dayId] || {}, byKey = {}, out = [];
+    var base = src[dayId] || {}, lists = base, byKey = {}, out = [];
+    if (stageId) {
+      lists = base[stageId];
+      if (!lists || typeof lists !== 'object' || !(filled(lists[OFF.id]) || filled(lists[ON.id]))) return [];
+    }
     [['off', OFF.id], ['on', ON.id]].forEach(function (pair) {
-      (lists[pair[1]] || []).forEach(function (entry, i) {
+      var arr = lists[pair[1]], from = stageId;
+      if (stageId && !filled(arr)) { arr = base[pair[1]]; from = ''; }   // a stage missing one condition borrows the day's own
+      (Array.isArray(arr) ? arr : []).forEach(function (entry, i) {
         var file = typeof entry === 'string' ? entry : entry && (entry.file || entry.src);
         if (!file) return;
         var min = entry && entry.time != null && entry.time !== '' ? parseClock(entry.time) : parseTime(file);
         var key = min != null ? 't' + min : 'f' + i;
         var f = byKey[key];
         if (!f) { f = byKey[key] = { min: min, order: i, name: stem(file), off: null, on: null }; out.push(f); }
-        f[pair[0]] = { url: frameUrl(viewId, dayId, pair[1], file), file: file };
+        f[pair[0]] = { url: frameUrl(viewId, dayId, from, pair[1], file), file: file };
       });
     });
     var day = DAY[dayId] || {}, lo = day.from ? parseClock(day.from) : null, hi = day.to ? parseClock(day.to) : null;
@@ -122,13 +134,21 @@
     });
     return out;
   }
-  var FRAMES = {}, DAY = {}, VIEW = {};
+  // FRAMES[view][day][stage] is a list of frames; stage "" is the day's own folder.
+  // STAGED[view][day] is true when that day has frames for at least one growth stage.
+  var FRAMES = {}, STAGED = {}, DAY = {}, VIEW = {}, ANY_STAGED = false;
   DAYS.forEach(function (d) { DAY[d.id] = d; });
   VIEWS.forEach(function (v) {
     VIEW[v.id] = v;
-    FRAMES[v.id] = {};
-    DAYS.forEach(function (d) { FRAMES[v.id][d.id] = buildDay(v.id, d.id); });
+    FRAMES[v.id] = {}; STAGED[v.id] = {};
+    DAYS.forEach(function (d) {
+      var byStage = FRAMES[v.id][d.id] = { '': buildDay(v.id, d.id, '') };
+      STAGES.forEach(function (s) { byStage[s.id] = buildDay(v.id, d.id, s.id); });
+      STAGED[v.id][d.id] = STAGES.some(function (s) { return byStage[s.id].length > 0; });
+      if (STAGED[v.id][d.id]) ANY_STAGED = true;
+    });
   });
+  var GROWTH = STAGES.length > 0 && (ANY_STAGED || GROW.showWhenEmpty === true);
 
   /* ---------- image cache / preloading ---------- */
   var cache = {};
@@ -159,11 +179,16 @@
       if (d) add(lst[state.idx - d]);
     }
     var total = urls.length;
-    // then the same hour in the other views, so switching views is instant
+    // then the same hour in the other growth stages and the other views, so switching is instant
     var cur = frame();
+    if (cur && stageKey(state.view, state.day)) STAGES.forEach(function (s) {
+      if (s.id === state.growth) return;
+      var other = FRAMES[state.view][state.day][s.id] || [];
+      add(other[nearestIdx(other, cur.min)]);
+    });
     VIEWS.forEach(function (v) {
       if (v.id === state.view || !cur) return;
-      var other = FRAMES[v.id][state.day] || [];
+      var other = listOf(v.id, state.day);
       add(other[nearestIdx(other, cur.min)]);
     });
     var done = 0, next = 0;
@@ -182,11 +207,15 @@
   }
 
   /* ---------- state ---------- */
-  var state = { view: '', day: '', idx: 0, on: false, swipe: false, pos: 50, playing: false, lastMin: null };
+  var state = { view: '', day: '', growth: '', idx: 0, on: false, swipe: false, pos: 50, playing: false, lastMin: null };
   var timer = null, arSet = false;
   var el = {};
 
-  function list() { return (FRAMES[state.view] || {})[state.day] || []; }
+  // which stage's frames a view and day show: the chosen stage if that day has stages, else the day's own
+  function stageKey(v, d) { return GROWTH && STAGED[v] && STAGED[v][d] ? state.growth : ''; }
+  function listOf(v, d) { var byStage = (FRAMES[v] || {})[d] || {}; return byStage[stageKey(v, d)] || []; }
+  function list() { return listOf(state.view, state.day); }
+  function gname() { var k = stageKey(state.view, state.day), s = STAGE[k]; return s ? s.fullName || s.name : ''; }
   function frame() { return list()[state.idx] || null; }
   function pct(i, n) { return n > 1 ? i / (n - 1) : 0; }
   function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -202,16 +231,16 @@
     return best;
   }
   function vname(v) { return v.fullName || v.name; }
-  function where() {           // "the PTOI view on the vernal equinox (Mar 20)"
-    var d = DAY[state.day], v = VIEW[state.view];
-    return (MULTI ? 'the ' + vname(v) + ' on ' : '') + 'the ' + d.name.toLowerCase() + ' (' + d.date + ')';
+  function where() {           // "the PTOI view (20-year growth) on the summer solstice (Jun 21)"
+    var d = DAY[state.day], v = VIEW[state.view], g = gname();
+    return (MULTI ? 'the ' + vname(v) + (g ? ' (' + g + ')' : '') + ' on ' : (g ? g + ' on ' : '')) + 'the ' + d.name.toLowerCase() + ' (' + d.date + ')';
   }
 
   /* ---------- rendering ---------- */
   function setImg(img, entry, f, cond) {
     if (!entry) { img.removeAttribute('src'); delete img.dataset.want; return; }
     var d = DAY[state.day], v = VIEW[state.view];
-    img.alt = (C.title ? C.title.replace(/\s*shadow study\s*$/i, '') + ', ' : '') + (MULTI ? vname(v) + ', ' : '') + cond.label + ', ' + f.label + ', ' + d.name + ' (' + d.date + ')';
+    img.alt = (C.title ? C.title.replace(/\s*shadow study\s*$/i, '') + ', ' : '') + (MULTI ? vname(v) + ', ' : '') + (gname() ? gname() + ', ' : '') + cond.label + ', ' + f.label + ', ' + d.name + ' (' + d.date + ')';
     if (img.dataset.want === entry.url) return;
     img.dataset.want = entry.url;
     var c = load(entry.url);
@@ -233,7 +262,10 @@
   function notice() {
     var f = frame(), msg = '';
     if (!list().length) {
-      var any = VIEWS.some(function (v) { return DAYS.some(function (x) { return FRAMES[v.id][x.id].length; }); });
+      var any = VIEWS.some(function (v) { return DAYS.some(function (x) {
+        var byStage = FRAMES[v.id][x.id];
+        return Object.keys(byStage).some(function (k) { return byStage[k].length; });
+      }); });
       msg = '<div><b>' + (any ? 'Not posted yet' : 'Frames not posted yet') + '</b>' +
         (any ? 'Frames for ' + esc(where()) + ' haven’t been posted.' : 'The shadow study frames will appear here once they’re posted.') + '</div>';
     } else if (f) {
@@ -277,7 +309,9 @@
     el.roTz.textContent = f && f.min != null && d.tz ? d.tz : '';
     el.roCount.textContent = f ? 'Frame ' + (state.idx + 1) + ' of ' + n : '';
     el.stampTime.textContent = f ? f.label + (f.min != null && d.tz ? ' ' + d.tz : '') : '';
-    el.stampDay.textContent = (MULTI ? vname(v) + ' · ' : '') + d.name + ' · ' + d.date;
+    var g = gname();
+    el.stampDay.innerHTML = (MULTI ? esc(vname(v)) + ' · ' : '') + (g ? '<em class="st-g">' + esc(g) + '</em> · ' : '') +
+      esc(d.name) + '<span class="st-d"> · ' + esc(d.date) + '</span>';
 
     if (f) {
       setImg(el.imgOff, f.off, f, OFF);
@@ -312,8 +346,18 @@
     each(el.views.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === state.view)); });
     each(el.days.children, function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.day === state.day));
-      b.classList.toggle('empty', !(FRAMES[state.view][b.dataset.day] || []).length);
+      b.classList.toggle('empty', !listOf(state.view, b.dataset.day).length);
     });
+    if (GROWTH) {
+      var staged = STAGED[state.view][state.day];
+      el.growth.classList.toggle('na', !staged);
+      el.growth.title = staged ? '' : 'Growth stages aren’t posted for ' + DAY[state.day].name.toLowerCase() + (MULTI ? ' in the ' + vname(VIEW[state.view]) : '');
+      each(el.growth.children, function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.stage === state.growth));
+        b.disabled = !staged;
+        b.classList.toggle('empty', staged && !(FRAMES[state.view][state.day][b.dataset.stage] || []).length);
+      });
+    }
     el.sw.setAttribute('aria-checked', String(state.on));
     el.lblOff.classList.toggle('active', !state.on);
     el.lblOn.classList.toggle('active', state.on);
@@ -352,13 +396,19 @@
     for (var k in changes) state[k] = changes[k];
     state.idx = nearestIdx(list(), min);
     refreshButtons();
-    if (list().length !== oldN || changes.day || changes.view) buildTicks();
+    if (list().length !== oldN || changes.day || changes.view || changes.growth) buildTicks();
     if (list().length < 2) stop();
     render();
     preload();
   }
   function setView(id) { if (VIEW[id] && id !== state.view) moveTo({ view: id }); }
   function setDay(id) { if (DAY[id] && id !== state.day) moveTo({ day: id }); }
+  function setGrowth(id) { if (STAGE[id] && id !== state.growth) moveTo({ growth: id }); }
+  function cycleGrowth() {
+    if (!GROWTH || !STAGED[state.view][state.day]) return;
+    var i = STAGES.findIndex(function (s) { return s.id === state.growth; });
+    setGrowth(STAGES[(i + 1) % STAGES.length].id);
+  }
   function cycleView() {
     var i = VIEWS.findIndex(function (v) { return v.id === state.view; });
     setView(VIEWS[(i + 1) % VIEWS.length].id);
@@ -435,7 +485,7 @@
   var hashReady = false;
   function syncHash() {
     if (!hashReady) return;
-    var f = frame(), q = (MULTI ? 'view=' + state.view + '&' : '') + 'day=' + state.day;
+    var f = frame(), q = (MULTI ? 'view=' + state.view + '&' : '') + (GROWTH ? 'growth=' + state.growth + '&' : '') + 'day=' + state.day;
     if (f && f.min != null) q += '&t=' + hhmm(f.min);
     q += '&rail=' + (state.on ? ON.id : OFF.id);
     q += '&swipe=' + (state.swipe ? 1 : 0);
@@ -459,7 +509,7 @@
     el.bar = document.querySelector('.bar'); el.toprow = document.querySelector('.toprow');
     el.controls = document.querySelector('.controls'); el.rail = document.querySelector('.rail');
     el.viewer = $('viewer'); el.stageWrap = $('stage-wrap'); el.stage = $('stage');
-    el.views = $('views'); el.days = $('days'); el.ticks = $('ticks'); el.msg = $('msg');
+    el.views = $('views'); el.growth = $('growth'); el.days = $('days'); el.ticks = $('ticks'); el.msg = $('msg');
     el.imgOff = $('img-off'); el.imgOn = $('img-on');
     el.range = $('time-range'); el.scrub = $('scrub'); el.prev = $('btn-prev'); el.next = $('btn-next'); el.play = $('btn-play');
     el.sw = $('rail-switch'); el.lblOff = $('lbl-off'); el.lblOn = $('lbl-on');
@@ -489,6 +539,19 @@
       el.views.appendChild(b);
     });
     el.views.classList.toggle('single', !MULTI);
+    STAGES.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stage-btn';
+      b.dataset.stage = s.id;
+      b.title = (s.fullName || s.name) + ' (G)';
+      b.innerHTML = '<span class="g-name">' + esc(s.name) + '</span>' + (s.sub ? '<span class="g-sub">' + esc(s.sub) + '</span>' : '');
+      b.addEventListener('click', function () { setGrowth(s.id); });
+      el.growth.appendChild(b);
+    });
+    el.growth.hidden = !GROWTH;
+    $('key-growth').hidden = !GROWTH;
+    document.documentElement.classList.toggle('has-growth', GROWTH);
     DAYS.forEach(function (d, i) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -504,6 +567,13 @@
     var q = readHash();
     state.view = VIEW[q.view] != null && q.view ? q.view : VIEW[C.defaultView] ? C.defaultView : VIEWS[0].id;
     state.day = DAY[q.day] ? q.day : DAY[C.defaultDay] ? C.defaultDay : (DAYS[0] && DAYS[0].id);
+    if (STAGES.length) {
+      state.growth = STAGE[q.growth] ? q.growth : STAGE[GROW.defaultStage] ? GROW.defaultStage : STAGES[0].id;
+      // opening on a stage that isn't posted yet for this view and day: start on the first one that is
+      if (!STAGE[q.growth] && STAGED[state.view][state.day] && !FRAMES[state.view][state.day][state.growth].length) {
+        state.growth = STAGES.filter(function (s) { return FRAMES[state.view][state.day][s.id].length; })[0].id;
+      }
+    }
     state.on = q.rail ? q.rail === ON.id : C.defaultCondition === ON.id;
     state.swipe = q.swipe ? q.swipe === '1' : !!C.defaultSwipe;
     state.idx = nearestIdx(list(), q.t ? parseClock(q.t) : 12 * 60);
@@ -564,6 +634,8 @@
         setSwipe(!state.swipe);
       } else if ((k === 'v' || k === 'V') && MULTI) {
         cycleView();
+      } else if ((k === 'g' || k === 'G') && GROWTH) {
+        cycleGrowth();
       } else if ((k === 'f' || k === 'F') && fsOk) {
         toggleFs();
       } else if (/^[1-9]$/.test(k) && DAYS[+k - 1]) {

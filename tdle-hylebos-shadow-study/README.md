@@ -34,7 +34,7 @@ The page is built to be used full screen on an iPad or Android tablet, ideally i
 
 ```
 tdle-hylebos-shadow-study/
-├── config.js            title, views, day names and dates, labels, time format, optional password
+├── config.js            title, views, growth stages, day names and dates, labels, time format, optional password
 ├── frames.js            list of frame files (made by update-frames.ps1)
 ├── update-frames.ps1    rebuilds frames.js from the frames folders
 ├── index.html, viewer.js, viewer.css
@@ -44,6 +44,9 @@ tdle-hylebos-shadow-study/
     ├── south/                         WSDOT view: Shadow Study 7 (summer), Shadow Study 5 (other days)
     │   ├── vernal-equinox/    no-rail/   with-rail/
     │   ├── summer-solstice/   no-rail/   with-rail/
+    │   │   ├── 10-year/       no-rail/   with-rail/     growth stages (optional; see below)
+    │   │   ├── 20-year/       no-rail/   with-rail/
+    │   │   └── 50-year/       no-rail/   with-rail/
     │   ├── autumnal-equinox/  no-rail/   with-rail/
     │   └── winter-solstice/   no-rail/   with-rail/
     └── north/                         PTOI view: Shadow Study 6
@@ -60,6 +63,23 @@ tdle-hylebos-shadow-study/
    ```
    It lists how many frames it found per folder and rewrites `frames.js`, with a new version stamp so nobody's browser keeps showing replaced frames.
 4. Commit and push. Pages updates in a minute or two.
+
+### Growth stages (10, 20 and 50 years)
+
+Each view can show the same day at three stages of vegetation growth. Put a stage's frames one level further down, inside the day:
+
+```
+frames/<south or north>/<day>/<10-year, 20-year or 50-year>/<no-rail or with-rail>/
+```
+
+then run `update-frames.ps1` as usual.
+
+- The **10 yr / 20 yr / 50 yr** buttons appear next to WSDOT / PTOI as soon as any stage has frames. Until then the page looks exactly as it does now.
+- A day with stage folders shows the chosen stage. A day without them keeps showing its own `no-rail` / `with-rail` frames, and the growth buttons are dimmed while it's selected.
+- A stage with only **With Rail** frames (if No Rail doesn't change with growth) borrows the day's own `no-rail` folder, so No Rail doesn't need copying three times. The same works the other way round.
+- A stage that hasn't been posted yet for the current view and day shows "not posted" on its button and a notice on the picture.
+- The picture's label names the stage ("WSDOT view · 20-year growth · Summer solstice · Jun 21"), links include it (`#growth=20-year`), and **G** steps through the stages.
+- Once all three stages are posted for a day, delete that day's own `no-rail` / `with-rail` frames unless a stage borrows them.
 
 ### Daylight hours
 
@@ -94,6 +114,7 @@ A day with no frames for the current view is dimmed (and says "not posted" on wi
 - **`timeFormat`**: `"12h"` (2:00 PM) or `"24h"` (14:00).
 - **`tz`** on each day: optional label after the time, e.g. `"PDT"` for the summer and equinox days and `"PST"` for the winter solstice.
 - **`views`**: the camera views, in button order. `id` is the folder under `frames/`; `name` is the button label; `fullName` is used on the picture's label and in messages.
+- **`growth`**: the stage buttons. `id` is the stage folder name, `name` and `sub` the button's two lines, `fullName` the wording on the picture's label. `defaultStage` is the one the page opens on (10-year). `showWhenEmpty: true` shows the buttons before any stage frames are posted.
 - **`disclaimer`**: the red notice laid over the bottom of every frame ("PRELIMINARY SUBJECT TO REVISION"). Set to `""` to remove it.
 - **`defaultView`**, **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (WSDOT view, summer solstice, swipe compare).
 - **`playSeconds`**: how long each frame stays up during Play.

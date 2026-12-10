@@ -63,6 +63,17 @@ button { cursor: pointer; }
 .day.empty .d-date::after { content: " · not posted"; }
 .day.empty:not([aria-pressed="true"]) { opacity: .6; }
 .views.single { display: none; }
+/* growth stages: same look as the day buttons, centred */
+.stage-btn { padding: 7px 14px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.stage-btn .g-name { font-weight: 700; font-size: 14.5px; color: var(--soft); white-space: nowrap; }
+.stage-btn .g-sub { font-size: 12.5px; color: var(--mute); white-space: nowrap; }
+.stage-btn[aria-pressed="true"] .g-name { color: #fff; }
+.stage-btn[aria-pressed="true"] .g-sub { color: var(--soft); }
+.stage-btn.empty .g-sub { font-size: 0; }
+.stage-btn.empty .g-sub::after { content: "not posted"; font-size: 12.5px; }
+.stage-btn.empty:not([aria-pressed="true"]) { opacity: .6; }
+.growth.na .stage-btn { opacity: .38; cursor: default; }
+.growth.na .stage-btn[aria-pressed="true"] { background: transparent; box-shadow: none; }
 
 /* rail switch */
 .rail { display: flex; align-items: center; gap: 10px; }
@@ -78,7 +89,7 @@ button { cursor: pointer; }
 .chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--charcoal); }
 
 @media (hover: hover) {
-  .seg > button:hover { background: var(--panel-2); }
+  .seg > button:hover:not(:disabled) { background: var(--panel-2); }
   .rail-lbl:hover { color: var(--ink); }
   .chip:hover { border-color: var(--mute); color: var(--ink); }
   .chip[aria-pressed="true"]:hover { color: var(--charcoal); }
@@ -112,6 +123,7 @@ button { cursor: pointer; }
 .stamp { position: absolute; left: 0; bottom: 0; z-index: 3; display: flex; align-items: baseline; gap: 10px; padding: 7px 12px 8px; background: rgba(20,20,20,.72); color: #fff; pointer-events: none; }
 .stamp b { font-family: var(--font-head); font-size: 19px; font-weight: 700; white-space: nowrap; }
 .stamp span { font-size: 13px; color: #DCDCDC; }
+.stamp .st-g { font-style: normal; font-weight: 700; color: #fff; }
 .stamp:empty, .stage.blank .stamp, .stage.blank .tag { display: none; }
 /* Disclaimer: red notice over the bottom right of the frame, opposite the time stamp and above the swipe divider.
    On a narrow picture it becomes a centered strip along the bottom edge and the stamp sits just above it. */
@@ -121,6 +133,7 @@ button { cursor: pointer; }
   .disclaimer { left: 0; justify-content: center; height: 22px; padding: 0 8px; font-size: 12px; letter-spacing: 1px; }
   .disclaimer:not([hidden]) ~ .msg { padding-bottom: 30px; }
   .stage:has(.disclaimer:not([hidden])) .stamp { bottom: 22px; }
+  .stamp .st-d { display: none; }   /* the day's name is enough on a small picture */
 }
 
 .msg { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--soft); font-size: 17px; pointer-events: none; }
@@ -187,6 +200,9 @@ html.immersive .controls { padding: 8px 14px; }
   .day { padding: 9px 16px 10px; }
   .day .d-name { font-size: 15px; }
   .day .d-date { font-size: 13px; }
+  .stage-btn { padding: 9px 15px 10px; }
+  .stage-btn .g-name { font-size: 15px; }
+  .stage-btn .g-sub, .stage-btn.empty .g-sub::after { font-size: 13px; }
   .rail { gap: 12px; }
   .rail-lbl { padding: 12px 4px; font-size: 13px; }
   .switch { width: 72px; height: 38px; border-radius: 19px; }
@@ -212,7 +228,7 @@ html.immersive .controls { padding: 8px 14px; }
   .pickers { gap: 10px; }
   .view-btn { padding: 0 13px; }
   .view-btn svg { display: none; }
-  .day { padding-left: 12px; padding-right: 12px; }
+  .day, .stage-btn { padding-left: 12px; padding-right: 12px; }
   .day.empty .d-date::after { content: none; }   /* empty days stay dimmed; tapping one says "not posted" */
   .chip-long { display: none; }
 }
@@ -221,8 +237,8 @@ html.immersive .controls { padding: 8px 14px; }
   .day.empty .d-date::after { content: none; }
   .chip-long { display: none; }
   .view-btn { padding: 0 12px; }
-  .day { padding-left: 10px; padding-right: 10px; }
-  .day .d-name { font-size: 14px; }
+  .day, .stage-btn { padding-left: 10px; padding-right: 10px; }
+  .day .d-name, .stage-btn .g-name { font-size: 14px; }
   .rail { gap: 8px; }
   .rail-lbl { letter-spacing: .8px; }
   .rail-sep { margin: 0; }
@@ -231,6 +247,25 @@ html.immersive .controls { padding: 8px 14px; }
   .view-btn { padding: 0 11px; }
   .day .d-name { font-size: 13.5px; }
   .rail-sep { display: none; }
+}
+
+/* growth buttons showing: tighten the top row so it stays on one line on laptop and desktop screens */
+@media (min-width: 761px) and (max-width: 1500px) {
+  html.has-growth .view-btn svg { display: none; }
+  html.has-growth .view-btn { padding: 0 14px; }
+  html.has-growth .chip-long { display: none; }
+  html.has-growth .day { padding-left: 12px; padding-right: 12px; }
+  html.has-growth .stage-btn { padding-left: 10px; padding-right: 10px; }
+}
+@media (min-width: 761px) and (max-width: 1400px) {
+  html.has-growth .toprow { gap: 10px 12px; }
+  html.has-growth .pickers { gap: 8px; }
+  html.has-growth .view-btn { padding: 0 11px; }
+  html.has-growth .day { padding-left: 9px; padding-right: 9px; }
+  html.has-growth .stage-btn { padding-left: 8px; padding-right: 8px; }
+  html.has-growth .rail { gap: 8px; }
+  html.has-growth .rail-lbl { letter-spacing: .8px; }
+  html.has-growth .rail-sep { margin: 0; }
 }
 
 /* short screens (tablet landscape in a browser): slimmer header */
@@ -272,6 +307,8 @@ html.immersive .controls { padding: 8px 14px; }
   .views { display: grid; grid-template-columns: 1fr 1fr; }
   .view-btn { justify-content: center; padding: 11px 10px; }
   .days { display: grid; grid-template-columns: 1fr 1fr; }
+  .growth { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stage-btn { padding: 6px 8px 7px; }
   .day { border-right: 0 !important; border-bottom: 1px solid var(--rule) !important; padding: 7px 12px; }
   .day:nth-child(odd) { border-right: 1px solid var(--rule) !important; }
   .day:nth-last-child(-n+2) { border-bottom: 0 !important; }
