@@ -43,8 +43,8 @@ tdle-hylebos-shadow-study/
 └── frames/
     ├── south/                         WSDOT view: Shadow Study 7 (summer), Shadow Study 5 (other days)
     │   ├── vernal-equinox/    no-rail/   with-rail/
-    │   ├── summer-solstice/   no-rail/   with-rail/
-    │   │   ├── 10-year/       no-rail/   with-rail/     growth stages (optional; see below)
+    │   ├── summer-solstice/                         growth stages only (see below)
+    │   │   ├── 10-year/       no-rail/   with-rail/
     │   │   ├── 20-year/       no-rail/   with-rail/
     │   │   └── 50-year/       no-rail/   with-rail/
     │   ├── autumnal-equinox/  no-rail/   with-rail/
@@ -94,7 +94,7 @@ Renders cover all 24 hours. The page shows only the hours when the sun is at lea
 
 The renders confirm the cut-off on every date: the hour just outside each window averages under 2 (out of 255) and is effectively black, while the first and last hours inside it are dim but show sunlight on the treetops.
 
-Posted now: all four days for both views, Pre-Final Preferred Alt. **WSDOT** (`south` folder): Shadow Study 7 for the summer solstice, Shadow Study 5 for the other three days. Study 7 is a different camera from Study 5 (closer, looking along the creek), so the WSDOT view changes angle between June and the other days until those are re-rendered from the Study 7 camera. **PTOI** (`north` folder): Shadow Study 6 for all four days. Both summer solstice sets (Study 7 and Study 6) were re-rendered Dec 9 with denser vegetation; same cameras as before. **Growth stages** (summer solstice, both views): 10-year posted Dec 10 for both views (`10-year/`, files named `…_10yr_…`); 20-year posted Dec 10 for PTOI only (the WSDOT 20-year No Rail render came from a different camera and is being redone); 50-year posted Dec 10 for both views (No Rail re-rendered after the first set showed the wrong vegetation). Until then the summer solstice's own `no-rail` / `with-rail` folders (the Dec 9 renders) are no longer shown on the page; delete them once all three stages are posted. The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
+Posted now: all four days for both views, Pre-Final Preferred Alt. **WSDOT** (`south` folder): Shadow Study 7 for the summer solstice, Shadow Study 5 for the other three days. Study 7 is a different camera from Study 5 (closer, looking along the creek), so the WSDOT view changes angle between June and the other days until those are re-rendered from the Study 7 camera. **PTOI** (`north` folder): Shadow Study 6 for all four days. **Growth stages:** the summer solstice is shown at 10, 20 and 50 years for both views (`10-year/`, `20-year/`, `50-year/`; files named `…_10yr_…`, `…_20yr_…`, `…_50yr_…`), all posted Dec 10 and checked for matching cameras. Two sets were re-rendered before posting: the first 50-year No Rail renders showed the wrong vegetation, and the first WSDOT 20-year No Rail came from a different camera. The earlier single-stage summer frames (Dec 9 renders) were removed from the folders once all three stages were in; they're still in the git history. The Dec 21 south renders are named `ShadowStudy_Viewport_…` rather than `ShadowStudy_Shadow Study 5_…`; they were checked against the other Study 5 dates and use the same camera (no pixel shift).
 
 ### Times in file names
 
@@ -122,4 +122,4 @@ A day with no frames for the current view is dimmed (and says "not posted" on wi
 
 ## Repo size
 
-Both views across all four days are 176 frames, about 145 MB (summer is 30 frames per view; the equinoxes 22 and winter 14). Git keeps every version ever committed, so overwrite frames only when they've really changed.
+Both views across all four days are 296 frames, about 250 MB (summer is 90 frames per view across the three growth stages; the equinoxes 22 and winter 14). Git keeps every version ever committed, so overwrite frames only when they've really changed.
