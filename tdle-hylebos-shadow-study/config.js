@@ -7,7 +7,7 @@ window.SHADOW_CONFIG = {
   subtitle: "Sound Transit · Tacoma Dome Link Extension",
 
   /* One or two sentences shown under the viewer. Set to "" to hide. */
-  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the WSDOT or PTOI view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds.",
+  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the WSDOT or PTOI view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds. The summer solstice can also be viewed at 10, 20 and 50 years of vegetation growth.",
 
   /* Red notice laid over the bottom of every frame. Set to "" to remove it. */
   disclaimer: "PRELIMINARY SUBJECT TO REVISION",

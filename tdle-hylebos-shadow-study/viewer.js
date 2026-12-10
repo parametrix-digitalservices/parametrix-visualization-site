@@ -355,7 +355,9 @@
       each(el.growth.children, function (b) {
         b.setAttribute('aria-pressed', String(b.dataset.stage === state.growth));
         b.disabled = !staged;
-        b.classList.toggle('empty', staged && !(FRAMES[state.view][state.day][b.dataset.stage] || []).length);
+        var none = staged && !(FRAMES[state.view][state.day][b.dataset.stage] || []).length, st = STAGE[b.dataset.stage];
+        b.classList.toggle('empty', none);
+        b.title = (st.fullName || st.name) + (none ? ', not posted yet' : '') + ' (G)';
       });
     }
     el.sw.setAttribute('aria-checked', String(state.on));

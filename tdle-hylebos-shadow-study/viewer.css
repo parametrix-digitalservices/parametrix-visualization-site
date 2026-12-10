@@ -69,8 +69,6 @@ button { cursor: pointer; }
 .stage-btn .g-sub { font-size: 12.5px; color: var(--mute); white-space: nowrap; }
 .stage-btn[aria-pressed="true"] .g-name { color: #fff; }
 .stage-btn[aria-pressed="true"] .g-sub { color: var(--soft); }
-.stage-btn.empty .g-sub { font-size: 0; }
-.stage-btn.empty .g-sub::after { content: "not posted"; font-size: 12.5px; }
 .stage-btn.empty:not([aria-pressed="true"]) { opacity: .6; }
 .growth.na .stage-btn { opacity: .38; cursor: default; }
 .growth.na .stage-btn[aria-pressed="true"] { background: transparent; box-shadow: none; }
@@ -202,7 +200,7 @@ html.immersive .controls { padding: 8px 14px; }
   .day .d-date { font-size: 13px; }
   .stage-btn { padding: 9px 15px 10px; }
   .stage-btn .g-name { font-size: 15px; }
-  .stage-btn .g-sub, .stage-btn.empty .g-sub::after { font-size: 13px; }
+  .stage-btn .g-sub { font-size: 13px; }
   .rail { gap: 12px; }
   .rail-lbl { padding: 12px 4px; font-size: 13px; }
   .switch { width: 72px; height: 38px; border-radius: 19px; }
@@ -309,6 +307,8 @@ html.immersive .controls { padding: 8px 14px; }
   .days { display: grid; grid-template-columns: 1fr 1fr; }
   .growth { display: grid; grid-template-columns: repeat(3, 1fr); }
   .stage-btn { padding: 6px 8px 7px; }
+  .stage-btn.empty .g-sub { font-size: 0; }   /* room on a phone to say so on the button */
+  .stage-btn.empty .g-sub::after { content: "not posted"; font-size: 12.5px; }
   .day { border-right: 0 !important; border-bottom: 1px solid var(--rule) !important; padding: 7px 12px; }
   .day:nth-child(odd) { border-right: 1px solid var(--rule) !important; }
   .day:nth-last-child(-n+2) { border-bottom: 0 !important; }
