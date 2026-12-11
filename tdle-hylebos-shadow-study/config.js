@@ -17,7 +17,7 @@ window.SHADOW_CONFIG = {
      note: which render set the view comes from. It isn't shown on the page; it's here for your records. */
   views: [
     { id: "south", name: "WSDOT", fullName: "WSDOT view", note: "Summer solstice: Shadow Study 7. Other days: Shadow Study 5" },
-    { id: "north", name: "PTOI",  fullName: "PTOI view",  note: "Shadow Study 6" }
+    { id: "north", name: "PTOI",  fullName: "PTOI view",  note: "Summer solstice: Shadow Study 10. Other days: Shadow Study 6" }
   ],
   defaultView: "south",
 
