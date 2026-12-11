@@ -126,20 +126,29 @@ button { cursor: pointer; }
 .stamp span { font-size: 13px; color: #DCDCDC; }
 .stamp .st-g { font-style: normal; font-weight: 700; color: #fff; }
 .stamp:empty, .stage.blank .stamp, .stage.blank .tag { display: none; }
-/* Disclaimer: red notice over the bottom right of the frame, opposite the time stamp and above the swipe divider.
-   Its size follows the picture's width (about 2% of it), so it stays in proportion on a laptop, a wall screen or
-   full screen. When the picture is too narrow for it to sit beside the time stamp, it becomes a centred strip
-   along the bottom edge and the stamp sits just above it. */
-.stage .disclaimer, .stage .stamp, .stage .msg { --disc-fs: clamp(18px, 2cqw, 34px); --strip-fs: clamp(13px, 4cqw, 22px); --strip-h: calc(var(--strip-fs) * 1.85); }
-.disclaimer { position: absolute; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; padding: .55em .8em; background: rgba(18,18,18,.86); color: #FF5136; font-family: var(--font-body); font-size: var(--disc-fs); font-weight: 800; letter-spacing: .08em; line-height: 1; white-space: nowrap; pointer-events: none; }
+/* Disclaimer: red notice over the bottom right of the frame, beside the time stamp and above the swipe divider.
+   It never stacks above the stamp, so the stamp stays down at the bottom edge and off the creek. Its size follows
+   the picture's width (about 2% of it). As the picture narrows, the stamp first drops the date, then the day, then
+   the view (the buttons above show all three), the notice gets smaller, and on a phone it wraps onto two lines. */
+.stage .disclaimer { --stamp-h: 43px; }
+.disclaimer { position: absolute; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: .55em .8em; background: rgba(18,18,18,.86); color: #FF5136; font-family: var(--font-body); font-size: clamp(18px, 2cqw, 34px); font-weight: 800; letter-spacing: .08em; line-height: 1; white-space: nowrap; text-align: center; pointer-events: none; }
 .disclaimer[hidden], .stage.blank .disclaimer { display: none; }
-@container (max-width: 1060px) {
-  .disclaimer { left: 0; justify-content: center; height: var(--strip-h); padding: 0 8px; font-size: var(--strip-fs); letter-spacing: .07em; }
-  .disclaimer:not([hidden]) ~ .msg { padding-bottom: calc(var(--strip-h) + 8px); }
-  .stage:has(.disclaimer:not([hidden])) .stamp { bottom: var(--strip-h); }
+@media (max-width: 760px) { .stage .disclaimer { --stamp-h: 29px; } }
+@container (max-width: 1059px) {
+  .stamp .st-d { display: none; }
+  .disclaimer { height: var(--stamp-h); padding: 0 .8em; font-size: 2cqw; }
 }
-@container (max-width: 680px) {
-  .stamp .st-d { display: none; }   /* the day's name is enough on a small picture */
+@container (max-width: 899px) {
+  .stamp .st-g + .st-n { display: none; }
+}
+@container (max-width: 599px) {
+  .stamp .st-v { display: none; }
+  .disclaimer { padding: 0 .7em; font-size: clamp(9px, calc((100cqw - 205px) / 14.5), 12px); line-height: 1.08; letter-spacing: .06em; }
+  .disclaimer .d-l1, .disclaimer .d-l2 { display: block; }
+}
+@container (max-width: 349px) {
+  .stamp .st-g { display: none; }
+  .disclaimer { font-size: clamp(9px, calc((100cqw - 124px) / 14.5), 12px); }
 }
 
 .msg { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--soft); font-size: 17px; pointer-events: none; }

@@ -311,8 +311,10 @@
     el.roCount.textContent = f ? 'Frame ' + (state.idx + 1) + ' of ' + n : '';
     el.stampTime.textContent = f ? f.label + (f.min != null && d.tz ? ' ' + d.tz : '') : '';
     var g = gname();
-    el.stampDay.innerHTML = (MULTI ? esc(vname(v)) + ' · ' : '') + (g ? '<em class="st-g">' + esc(g) + '</em> · ' : '') +
-      esc(d.name) + '<span class="st-d"> · ' + esc(d.date) + '</span>';
+    // each part in its own element so a narrow picture can drop the date, then the day, then the view (see viewer.css)
+    el.stampDay.innerHTML = (MULTI ? '<span class="st-v">' + esc(vname(v)) + ' · </span>' : '') +
+      (g ? '<em class="st-g">' + esc(g) + '</em><span class="st-n"> · ' + esc(d.name) + '</span>' : '<span class="st-n">' + esc(d.name) + '</span>') +
+      '<span class="st-d"> · ' + esc(d.date) + '</span>';
 
     if (f) {
       setImg(el.imgOff, f.off, f, OFF);
@@ -406,6 +408,16 @@
   }
   function setView(id) { if (VIEW[id] && id !== state.view) moveTo({ view: id }); }
   function dayOpen(id) { return !!DAY[id] && !DAY[id].pending; }
+  // The disclaimer as two halves, split at the space that gives the shortest longer line, so a narrow picture can show it on two lines.
+  function discHtml(t) {
+    var w = t.trim().split(/\s+/), best = 0, worst = 1e9;
+    if (w.length < 2) return esc(t);
+    for (var i = 1; i < w.length; i++) {
+      var m = Math.max(w.slice(0, i).join(' ').length, w.slice(i).join(' ').length);
+      if (m < worst) { worst = m; best = i; }
+    }
+    return '<span class="d-t"><span class="d-l1">' + esc(w.slice(0, best).join(' ')) + '</span> <span class="d-l2">' + esc(w.slice(best).join(' ')) + '</span></span>';
+  }
   function setDay(id) { if (dayOpen(id) && id !== state.day) moveTo({ day: id }); }
   function setGrowth(id) { if (STAGE[id] && id !== state.growth) moveTo({ growth: id }); }
   function cycleGrowth() {
@@ -521,7 +533,7 @@
     el.roTime = $('ro-time'); el.roTz = $('ro-tz'); el.roCount = $('ro-count');
     el.stampTime = $('stamp-time'); el.stampDay = $('stamp-day');
     var disc = $('disclaimer');
-    if (disc && typeof C.disclaimer === 'string') { disc.textContent = C.disclaimer; disc.hidden = !C.disclaimer.trim(); }
+    if (disc && typeof C.disclaimer === 'string') { disc.innerHTML = discHtml(C.disclaimer); disc.hidden = !C.disclaimer.trim(); }
 
     $('title').textContent = C.title || '';
     $('subtitle').textContent = C.subtitle || '';
