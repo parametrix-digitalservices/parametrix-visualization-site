@@ -7,7 +7,7 @@ window.SHADOW_CONFIG = {
   subtitle: "Sound Transit · Tacoma Dome Link Extension",
 
   /* One or two sentences shown under the viewer. Set to "" to hide. */
-  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the WSDOT or PTOI view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds. The summer solstice can also be viewed at 10, 20 and 50 years of vegetation growth.",
+  intro: "Each frame shows where shadows fall on Hylebos Creek at that hour. Choose the WSDOT or PTOI view and a day, step through the hours, and compare No Rail with With Rail to see the shadow the guideway adds. The summer solstice can also be viewed at 10, 20 and 50 years of vegetation growth. The equinoxes and winter solstice are greyed out until their updated renders are posted.",
 
   /* Red notice laid over the bottom of every frame. Set to "" to remove it. */
   disclaimer: "PRELIMINARY SUBJECT TO REVISION",
@@ -25,14 +25,18 @@ window.SHADOW_CONFIG = {
      tz:       optional time zone label shown after the time (e.g. "PDT"). Leave "" to hide.
      from, to: daylight window. Frames outside it are left off the page, so the full 24-hour render can be
                posted. Set to the hours when the sun is at least 5 degrees up at Hylebos Creek; below that the
-               renders are effectively night. Leave both "" to show every frame. */
+               renders are effectively night. Leave both "" to show every frame.
+     pending:  true greys the day's button out and keeps the day from being opened (for days whose updated renders
+               aren't posted yet). Delete it, or set it to false, to turn the day back on. */
   days: [
-    { id: "vernal-equinox",   name: "Vernal equinox",   date: "Mar 20", tz: "PDT", from: "08:00", to: "18:00" },
+    { id: "vernal-equinox",   name: "Vernal equinox",   date: "Mar 20", tz: "PDT", from: "08:00", to: "18:00", pending: true },
     { id: "summer-solstice",  name: "Summer solstice",  date: "Jun 21", tz: "PDT", from: "06:00", to: "20:00" },
-    { id: "autumnal-equinox", name: "Autumnal equinox", date: "Sep 22", tz: "PDT", from: "08:00", to: "18:00" },
-    { id: "winter-solstice",  name: "Winter solstice",  date: "Dec 21", tz: "PST", from: "09:00", to: "15:00" }
+    { id: "autumnal-equinox", name: "Autumnal equinox", date: "Sep 22", tz: "PDT", from: "08:00", to: "18:00", pending: true },
+    { id: "winter-solstice",  name: "Winter solstice",  date: "Dec 21", tz: "PST", from: "09:00", to: "15:00", pending: true }
   ],
   defaultDay: "summer-solstice",
+  /* Shown when someone points at a greyed-out day. */
+  pendingNote: "updated renders coming soon",
 
   /* Growth stages, in the order the buttons appear. "id" is a folder inside a day's folder:
        frames/<view>/<day>/<stage>/<no-rail or with-rail>/

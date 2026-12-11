@@ -7,6 +7,7 @@
   var F = window.SHADOW_FRAMES || {};
   var VERSION = String(window.SHADOW_FRAMES_VERSION || '');
   var DAYS = (C.days || []).filter(function (d) { return d && d.id; });
+  var OPEN_DAYS = DAYS.filter(function (d) { return !d.pending; });
   var VIEWS = (C.views || []).filter(function (v) { return v && v.id; });
   if (!VIEWS.length) VIEWS = [{ id: '', name: '' }];            // no views set: frames/<day>/<condition>/
   var MULTI = VIEWS.length > 1;
@@ -404,7 +405,8 @@
     preload();
   }
   function setView(id) { if (VIEW[id] && id !== state.view) moveTo({ view: id }); }
-  function setDay(id) { if (DAY[id] && id !== state.day) moveTo({ day: id }); }
+  function dayOpen(id) { return !!DAY[id] && !DAY[id].pending; }
+  function setDay(id) { if (dayOpen(id) && id !== state.day) moveTo({ day: id }); }
   function setGrowth(id) { if (STAGE[id] && id !== state.growth) moveTo({ growth: id }); }
   function cycleGrowth() {
     if (!GROWTH || !STAGED[state.view][state.day]) return;
@@ -561,6 +563,11 @@
       b.dataset.day = d.id;
       b.title = d.name + ', ' + d.date + ' (' + (i + 1) + ')';
       b.innerHTML = '<span class="d-name">' + esc(d.name) + '</span><span class="d-date">' + esc(d.date) + '</span>';
+      if (d.pending) {   // greyed out until its updated renders are posted
+        b.disabled = true;
+        b.classList.add('pending');
+        b.title = d.name + ', ' + d.date + ': ' + (C.pendingNote || 'coming soon');
+      }
       b.addEventListener('click', function () { setDay(d.id); });
       el.days.appendChild(b);
     });
@@ -568,7 +575,7 @@
     // starting view: link > config defaults
     var q = readHash();
     state.view = VIEW[q.view] != null && q.view ? q.view : VIEW[C.defaultView] ? C.defaultView : VIEWS[0].id;
-    state.day = DAY[q.day] ? q.day : DAY[C.defaultDay] ? C.defaultDay : (DAYS[0] && DAYS[0].id);
+    state.day = dayOpen(q.day) ? q.day : dayOpen(C.defaultDay) ? C.defaultDay : ((OPEN_DAYS[0] || DAYS[0]) && (OPEN_DAYS[0] || DAYS[0]).id);
     if (STAGES.length) {
       state.growth = STAGE[q.growth] ? q.growth : STAGE[GROW.defaultStage] ? GROW.defaultStage : STAGES[0].id;
       // opening on a stage that isn't posted yet for this view and day: start on the first one that is

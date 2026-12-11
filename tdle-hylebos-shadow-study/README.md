@@ -9,7 +9,7 @@ Viewers can:
 | Control | What it does |
 |---|---|
 | **WSDOT / PTOI** | The two camera views. WSDOT is the default. Switching keeps the day, time and comparison mode (or press V). |
-| **Day buttons** | Vernal equinox, summer solstice (the default), autumnal equinox, winter solstice. Switching days keeps the same time when that day has it. |
+| **Day buttons** | Vernal equinox, summer solstice (the default), autumnal equinox, winter solstice. Switching days keeps the same time when that day has it. A day marked `pending` is greyed out and can't be opened (currently the equinoxes and winter solstice, until their updated renders are posted). |
 | **Time slider** | Press or drag anywhere along it, including the hour labels. The time shown is read from each file name. Play runs through the day; ← → step one frame. |
 | **No Rail / With Rail switch** | Flips between the two conditions at the same time of day (or press R). |
 | **Swipe compare** | Shows both at once with a divider; press or drag anywhere on the picture to move it (or press S). The page opens in this view; tap the switch or press S for the full-frame flip. |
@@ -115,7 +115,8 @@ A day with no frames for the current view is dimmed (and says "not posted" on wi
 - **`tz`** on each day: optional label after the time, e.g. `"PDT"` for the summer and equinox days and `"PST"` for the winter solstice.
 - **`views`**: the camera views, in button order. `id` is the folder under `frames/`; `name` is the button label; `fullName` is used on the picture's label and in messages.
 - **`growth`**: the stage buttons. `id` is the stage folder name, `name` and `sub` the button's two lines, `fullName` the wording on the picture's label. `defaultStage` is the one the page opens on (10-year). `showWhenEmpty: true` shows the buttons before any stage frames are posted.
-- **`disclaimer`**: the red notice laid over the bottom of every frame ("PRELIMINARY SUBJECT TO REVISION"). Set to `""` to remove it.
+- **`pending: true`** on a day: greys its button out and keeps it from being opened by a click, a link or the number keys; pointing at it shows `pendingNote`. Set on the vernal equinox, autumnal equinox and winter solstice (Dec 11) while their updated renders are made. Delete it from a day, or set it to `false`, once that day's new frames are posted.
+- **`disclaimer`**: the red notice laid over the bottom of every frame ("PRELIMINARY SUBJECT TO REVISION"). Set to `""` to remove it. Its size scales with the picture (about 2% of the picture's width, 18–34 px); on pictures narrower than about 1060 px it becomes a strip along the bottom edge. The sizes are in `viewer.css` (`--disc-fs`, `--strip-fs`).
 - **`defaultView`**, **`defaultDay`**, **`defaultCondition`**, **`defaultSwipe`**: what the page opens on (WSDOT view, summer solstice, swipe compare).
 - **`playSeconds`**: how long each frame stays up during Play.
 - **`passwordHash`**: blank means no password. To reuse the TDLE review page's password, copy its `passwordHash` from `../tdle-review/config.js` and leave `passwordSalt` as `"tdle-review:"`. Like the review page, it's a courtesy lock: the repository is public, so the frames themselves can be browsed on github.com.
