@@ -2,33 +2,86 @@
 
 A first-person browser driving game about distracted driving. You steer a
 rusty 1987 sedan by dragging the steering wheel, and you have to use that same
-hand to type gate codes into an in-car phone, run the wipers against killer
-bees, decline phone calls and photograph cryptids. The road narrows through
-five zones, from a two-lane cliff road to a single lane over a void.
+hand to type gate codes into an in-car phone, unlock it, dismiss pop-ups, run
+the wipers, shoo the cat and photograph cryptids. There are seven levels, each
+starting at a checkpoint, and a finish line at the end.
 
 Not linked from the site.
 
+## Holiday edition
+
+The page currently runs as the holiday edition: lights around the windshield,
+carols on the radio, snow, a Santa hat on the bobblehead, Santa as the first
+photo target, and holiday billboards, calls and texts.
+
+To switch to the regular version, open `index.html` and change
+
+```js
+const HOLIDAY_EDITION=true;
+```
+
+to `false` near the top of the game script. A URL can also override it for
+one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
+
 ## Playing
 
-- **Desktop:** click and drag the steering wheel; click the phone.
-- **Phone or tablet:** best in landscape. Drag the wheel; tap the phone. Only
-  one finger counts at a time.
+- **Desktop:** click and drag the steering wheel; click the phone, the radio,
+  the coffee cup, the cat or the dog.
+- **Phone or tablet:** best in landscape. Drag the wheel; tap everything else.
+  Only one finger counts at a time.
 - **VR (Quest browser):** open this page's https address in the headset and
-  press *Enter VR*. Grip the wheel with a controller and pull the trigger to
-  turn it; point and pull the trigger to tap the phone. Squeeze the grip to
-  re-centre the seat. VR does not start inside the Claude artifact viewer,
-  which is why the game is hosted here.
+  press *Enter VR*. Put a controller on the wheel rim and hold the trigger to
+  steer, or point at the wheel and hold the trigger. Point and pull the
+  trigger to tap the phone. Squeeze the grip to re-centre the seat. VR does
+  not start inside the Claude artifact viewer, which is why the game is
+  hosted here.
+- **Difficulty:** *Learner's Permit* (slower, wider roads, shorter codes,
+  fewer distractions) or *Licensed*, chosen on the title screen.
+- **Checkpoints:** after a crash, *Retry level* restarts the current level
+  with your score kept. Levels you have reached can be picked on the title
+  screen.
+
+## Levels
+
+1. Sunset Cliffs: two lanes, a cliff wall and a guardrail, sharks below
+2. Gator Bayou Bridge: a long bridge with gaps in the rails, gators below
+3. Savanna Safari Ridge: lions and elephants below
+4. Snake Spine Ridge: one lane, no rails
+5. Downtown Skyway: an unfinished elevated freeway between skyscrapers
+6. Spike Pit Pass: narrower and hillier
+7. The Void Ribbon: the last and narrowest
+
+## Power-ups (drive over them)
+
+Gate pass (opens the next locked gate), slow-mo, lane assist (12 seconds of
+self-steering), repair (+1 hit), Do Not Disturb (30 seconds without calls or
+pop-ups), airbag (saves you from one fall) and cash.
+
+## Distractions
+
+- Phone: calls (some call right back), texts, a decoy verification code,
+  lock screen with Face ID or a hold-to-unlock fingerprint pad, an OS update
+  that locks the phone if you choose *Install now*, and pop-ups such as a
+  survey, cookie consent and app ratings.
+- Car: tipping coffee, an exploding burrito on the windshield, killer bees,
+  an "Air Horn Hour" radio takeover, a cat on the dashboard and a dog that
+  bumps the wheel.
+- Cryptid checkpoints need a photo from the phone camera: Bigfoot, Yeti, a
+  UFO, a giant squid, Santa (holiday edition only), a lost kite surfer, the
+  Loch Ness Monster, Elvis, Jimmy Hoffa, Mothman or the Jackalope.
 
 ## Files
 
 Everything is in `index.html`: HTML, CSS and the game code. It loads three.js
 0.170.0 from cdn.jsdelivr.net and the Oswald and Rubik Dirt fonts from Google
-Fonts, so it needs an internet connection. The best score is kept in the
-browser's local storage.
+Fonts, so it needs an internet connection. Sounds and music are synthesized in
+the browser; the carols are public-domain tunes (Jingle Bells, Deck the Halls,
+We Wish You a Merry Christmas). Best score, difficulty and unlocked levels are
+kept in the browser's local storage.
 
 ## Facts used on the end screen
 
-From NHTSA's distracted driving pages (https://www.nhtsa.gov/risky-driving/distracted-driving):
+From NHTSA's distracted driving page (https://www.nhtsa.gov/distracteddriving):
 3,208 people killed in crashes involving distracted drivers in 2024; 315,167
 injured in 2024; and reading or sending a text takes your eyes off the road
 for about 5 seconds, which at 55 mph is the length of a football field.
