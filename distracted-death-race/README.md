@@ -63,7 +63,8 @@ pop-ups), airbag (saves you from one fall) and cash.
   lock screen with Face ID or a hold-to-unlock fingerprint pad, an OS update
   that locks the phone if you choose *Install now*, and pop-ups such as a
   survey, cookie consent and app ratings.
-- Car: tipping coffee, an exploding burrito on the windshield, killer bees,
+- Car: tipping coffee (tap the cup to save it, or it soaks your phone and
+  you have to wipe the screen), an exploding burrito on the windshield, killer bees,
   an "Air Horn Hour" radio takeover, a cat on the dashboard and a dog that
   bumps the wheel.
 - Cryptid checkpoints need a photo from the phone camera: Bigfoot, Yeti, a
