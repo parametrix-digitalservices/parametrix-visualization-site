@@ -613,7 +613,15 @@ function gantry(r,px,ty,th=1.15){const ph=r.y-FLOOR+ty+th,parts=trussParts(px*2,
 function signTex(w,h,draw){return mkTex(w,h,draw)}
 function hazBorder(g,w,h,b){g.fillStyle=g.createPattern(hazTex.image,'repeat');g.fillRect(0,0,w,b);g.fillRect(0,h-b,w,b);g.fillRect(0,0,b,h);g.fillRect(w-b,0,b,h)}
 function grime(g,w,h){speck(g,w,h,2500,['#000','#3a2a1a','#6a4a2a'],.35,4);const gr=g.createLinearGradient(0,h*.6,0,h);gr.addColorStop(0,'rgba(40,25,10,0)');gr.addColorStop(1,'rgba(40,25,10,.45)');g.fillStyle=gr;g.fillRect(0,0,w,h)}
-function boardTexFor(bg,ink,t,sub,acc){return signTex(512,256,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=acc;g.fillRect(0,h-26,w,26);g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';const big=t.length>24?40:t.length>16?48:62;g.font=`${big}px ${DIRT}`;wrapText(g,t,w/2,t.length>16?74:92,w-40,big+6,2);g.font=`500 ${sub.length>40?23:27}px ${UI}`;wrapText(g,sub,w/2,180,w-40,28,2);grime(g,w,h)})}
+function splitLines(g,text,maxW){const out=[];let line='';for(const w of String(text).split(' ')){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line);return out}
+// billboard: the headline shrinks until it fits on two lines, then headline and tagline are stacked and centred so they never overlap
+function boardTexFor(bg,ink,t,sub,acc){return signTex(512,256,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=acc;g.fillRect(0,h-26,w,26);g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';const mw=w-44;
+ let big=64,tl;for(;big>=28;big-=2){g.font=`${big}px ${DIRT}`;tl=splitLines(g,t,mw);if(tl.length<=2&&tl.every(l=>g.measureText(l).width<=mw))break}
+ let sz=28,sl;for(;sz>=16;sz--){g.font=`500 ${sz}px ${UI}`;sl=splitLines(g,sub,mw);if(sl.length<=2)break}
+ const th=tl.length*big*1.02,shh=sl.length*sz*1.12,gap=Math.max(10,big*.22),avail=h-26-16,scale=Math.min(1,avail/(th+gap+shh));if(scale<1){big*=scale;sz*=scale}
+ let y=8+(avail-(tl.length*big*1.02+gap*scale+sl.length*sz*1.12))/2;
+ g.font=`${big}px ${DIRT}`;for(const l of tl){g.fillText(l,w/2,y+big*.51,mw);y+=big*1.02}y+=gap*scale;
+ g.font=`500 ${sz}px ${UI}`;for(const l of sl){g.fillText(l,w/2,y+sz*.56,mw);y+=sz*1.12}grime(g,w,h)})}
 const boards=[],BB_GEO=new Map();
 function billboardFrame(bw,bh){const k=bw+'x'+bh;let g=BB_GEO.get(k);if(g)return g;const st=0x8b8f92,dk=0x4a4d50,P=[];
  P.push(part(boxG,dk,[0,5+bh/2,-.12],[0,0,0],[bw+.25,bh+.25,.12]));for(const y of [5.25,5+bh/2,5+bh-.25])P.push(part(boxG,st,[0,y,-.32],[0,0,0],[bw*.92,.22,.22]));
@@ -1051,19 +1059,25 @@ const phoneTex=new THREE.CanvasTexture(pc);phoneTex.colorSpace=THREE.SRGBColorSp
 const crackC=document.createElement('canvas');crackC.width=PW;crackC.height=PH;{const g=crackC.getContext('2d');g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=1.4;const cx=338,cy=150;for(let i=0;i<9;i++){let x=cx,y=cy,a=i/9*6.28+Math.random()*.4;g.beginPath();g.moveTo(x,y);const L=40+Math.random()*150;for(let d=0;d<L;d+=10){a+=(Math.random()-.5)*.5;x+=Math.cos(a)*10;y+=Math.sin(a)*10;g.lineTo(x,y)}g.stroke()}g.beginPath();g.arc(cx,cy,12,0,6.28);g.stroke();g.beginPath();g.arc(cx,cy,30,.3,2.2);g.stroke()}
 const SW_=.096,SH_=.192;
 const phone=new THREE.Group();
-const pMats=[lam({color:0xb4521f}),new THREE.MeshBasicMaterial({toneMapped:false,color:0x0b0a09})];
-const pCase=new THREE.Mesh(new THREE.BoxGeometry(.112,.218,.016),pMats[0]);phone.add(pCase);
-const pBez=new THREE.Mesh(new THREE.PlaneGeometry(.103,.208),pMats[1]);pBez.position.z=.0082;phone.add(pBez);
+// modern phone: rounded graphite frame, thin even bezels, rounded screen corners, camera pill
+const PB_W=.103,PB_H=.2,PB_R=.0145,PB_D=.0078;
+function rrShape(w,h,r){const s=new THREE.Shape(),x=w/2-r,y=h/2-r;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.absarc(x,-y,r,-Math.PI/2,0);s.lineTo(w/2,y);s.absarc(x,y,r,0,Math.PI/2);s.lineTo(-x,h/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-y);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);return s}
+const pMats=[lam({color:0x44464c,metalness:.85,roughness:.3}),new THREE.MeshBasicMaterial({toneMapped:false,color:0x050505})];
+const pCase=new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(PB_W-.002,PB_H-.002,PB_R-.001),{depth:PB_D,bevelEnabled:true,bevelThickness:.0012,bevelSize:.001,bevelSegments:3,curveSegments:10}).translate(0,0,-PB_D/2-.001),pMats[0]);phone.add(pCase);
+const pBez=new THREE.Mesh(new THREE.ShapeGeometry(rrShape(PB_W-.0018,PB_H-.0018,PB_R-.0009),12),pMats[1]);pBez.position.z=.0042;phone.add(pBez);
+const pBtns=[[-1,.045,.012],[-1,.02,.018],[1,.03,.026]].map(([sd,y,l])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.0016,l,.0032),pMats[0]);b.position.set(sd*(PB_W/2+.0004),y,-.0005);phone.add(b);return b});
+const pIsland=new THREE.Mesh(new THREE.ShapeGeometry(rrShape(.026,.0074,.0037),8),new THREE.MeshBasicMaterial({toneMapped:false,color:0x000000}));pIsland.position.set(0,SH_/2-.0078,.0052);phone.add(pIsland);
+const screenMask=(()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,PW,PH);g.fillStyle='#fff';g.beginPath();g.roundRect(0,0,PW,PH,50);g.fill();return new THREE.CanvasTexture(c)})();
 const liveRT=new THREE.WebGLRenderTarget(256,256),snapRT=new THREE.WebGLRenderTarget(256,256);
 const vfMat=new THREE.MeshBasicMaterial({toneMapped:false,map:liveRT.texture});
-const vf=new THREE.Mesh(new THREE.PlaneGeometry(SW_,SW_*VF_H/PW),vfMat);vf.position.set(0,(.5-(VF_Y+VF_H/2)/PH)*SH_,.0086);vf.visible=false;phone.add(vf);
-const uiMat=new THREE.MeshBasicMaterial({toneMapped:false,map:phoneTex,transparent:true});
-const phoneUI=new THREE.Mesh(new THREE.PlaneGeometry(SW_,SH_),uiMat);phoneUI.position.z=.009;phone.add(phoneUI);
+const vf=new THREE.Mesh(new THREE.PlaneGeometry(SW_,SW_*VF_H/PW),vfMat);vf.position.set(0,(.5-(VF_Y+VF_H/2)/PH)*SH_,.0046);vf.visible=false;phone.add(vf);
+const uiMat=new THREE.MeshBasicMaterial({toneMapped:false,map:phoneTex,alphaMap:screenMask,transparent:true});
+const phoneUI=new THREE.Mesh(new THREE.PlaneGeometry(SW_,SH_),uiMat);phoneUI.position.z=.0049;phone.add(phoneUI);
 const phoneCam=new THREE.PerspectiveCamera(52,1,.4,900);phoneCam.position.set(.15,1.12,-1.05);phoneCam.rotation.x=-.03;rig.add(phoneCam);
-const allPhoneMats=[pMats[0],pMats[1],vfMat,uiMat];
-function setPhoneMode(mode){if(mode==='vr'){camera.remove(phone);cabin.add(phone);phone.scale.setScalar(1.15);phone.position.set(.12,.86,-.5);const m=new THREE.Matrix4().lookAt(new THREE.Vector3(EYE.x+.05,EYE.y,EYE.z),phone.position,_up);phone.quaternion.setFromRotationMatrix(m);allPhoneMats.forEach((m,i)=>{m.depthTest=true;m.transparent=i===3});[pCase,pBez,vf,phoneUI].forEach(o=>o.renderOrder=0)}
- else{cabin.remove(phone);camera.add(phone);allPhoneMats.forEach(m=>{m.depthTest=false;m.transparent=true});[pCase,pBez,vf,phoneUI].forEach((o,i)=>o.renderOrder=100+i);layoutPhone()}allPhoneMats.forEach(m=>m.needsUpdate=true)}
-function layoutPhone(){if(G.mode==='vr')return;const d=.5,halfH=d*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),halfW=halfH*camera.aspect;const small=Math.min(innerWidth,innerHeight)<520;let ph=2*halfH*(small?.84:.6);ph=Math.min(ph,2*halfW*.44/.514);const sc=ph/.218;phone.scale.setScalar(sc);const pw=.112*sc;phone.position.set(halfW-pw/2-halfW*.03,-halfH+ph/2+halfH*.03,-d);phone.rotation.set(0,-.1,-.04);
+const allPhoneMats=[pMats[0],pMats[1],vfMat,uiMat,pIsland.material];
+function setPhoneMode(mode){if(mode==='vr'){camera.remove(phone);cabin.add(phone);phone.scale.setScalar(1.15);phone.position.set(.12,.86,-.5);const m=new THREE.Matrix4().lookAt(new THREE.Vector3(EYE.x+.05,EYE.y,EYE.z),phone.position,_up);phone.quaternion.setFromRotationMatrix(m);allPhoneMats.forEach((m,i)=>{m.depthTest=true;m.transparent=i===3});[pCase,pBez,vf,phoneUI,pIsland,...pBtns].forEach(o=>o.renderOrder=0)}
+ else{cabin.remove(phone);camera.add(phone);allPhoneMats.forEach(m=>{m.depthTest=false;m.transparent=true});[pCase,pBez,vf,phoneUI,pIsland].forEach((o,i)=>o.renderOrder=100+i);pBtns.forEach(o=>o.renderOrder=100);layoutPhone()}allPhoneMats.forEach(m=>m.needsUpdate=true)}
+function layoutPhone(){if(G.mode==='vr')return;const d=.5,halfH=d*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),halfW=halfH*camera.aspect;const small=Math.min(innerWidth,innerHeight)<520;let ph=2*halfH*(small?.84:.6);ph=Math.min(ph,2*halfW*.44/(PB_W/PB_H));const sc=ph/PB_H;phone.scale.setScalar(sc);const pw=PB_W*sc;phone.position.set(halfW-pw/2-halfW*.05,-halfH+ph/2+halfH*.05,-d);phone.rotation.set(0,-.1,-.04);
  const px=(phone.position.x/halfW+1)/2*100,py=(1-(phone.position.y/halfH+1)/2)*100;document.documentElement.style.setProperty('--px',px+'%');document.documentElement.style.setProperty('--py',py+'%')}
 const P={app:'gate',input:'',msg:'',msgC:'#efe4cc',msgT:-9,clearAt:0,call:null,notif:null,modal:null,lock:null,hold:null,updating:null,soaked:null,pressed:'',pressedT:-9,dirty:true,btns:[],snap:false,snapValid:false,snapT:0,upload:-1,camMsg:'',camMsgC:'#efe4cc',lastDraw:-9};
 const phoneBusy=()=>!!(P.call||P.modal||P.lock||P.updating||P.soaked);
@@ -1564,7 +1578,7 @@ await Promise.race([Promise.all([document.fonts.load(`700 40px Oswald`),document
 setPhoneMode('flat');onResize();showTitle();
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);update(dt);render()});
 $('go').disabled=false;$('go').textContent='Start driving';
-window.DDR=Object.assign(window.DDR||{},{camera,cabin,scene,renderer,rig,seat,ctrls,cryptidInFrame,setPhoneMode,phone,phoneUI,wheelPivot,THREE,G,P,D,R,gates,picks,LEVELS,CRYPTIDS,CRY,EV,HOLIDAY,boards,chunks,roadAt,QUAL,terTick,TER,SCI,
+window.DDR=Object.assign(window.DDR||{},{camera,cabin,scene,renderer,rig,seat,ctrls,cryptidInFrame,setPhoneMode,phone,phoneUI,wheelPivot,THREE,G,P,D,R,gates,picks,LEVELS,CRYPTIDS,CRY,EV,HOLIDAY,boards,chunks,roadAt,QUAL,terTick,TER,SCI,boardTexFor,BOARD_LINES,HOLIDAY_BOARDS,PAL,
  phonePt(x,y){const v=new THREE.Vector3((x/PW-.5)*SW_,(.5-y/PH)*SH_,0);phoneUI.updateMatrixWorld();phoneUI.localToWorld(v);v.project(camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},
  objPt(o){const v=new THREE.Vector3();o.updateMatrixWorld();o.getWorldPosition(v);v.project(camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},
  wheelPt(a){const v=new THREE.Vector3(Math.cos(a)*.19,Math.sin(a)*.19,0);wheelPivot.updateMatrixWorld();wheelPivot.localToWorld(v);v.project(camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},
