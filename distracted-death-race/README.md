@@ -41,6 +41,21 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
   with your score kept. Levels you have reached can be picked on the title
   screen.
 
+## Graphics
+
+- *Graphics: High* (desktop default): sun shadows, sharper rendering.
+  *Fast (Quest/phone)* turns shadows off and lowers resolution; Quest and
+  phones pick it automatically. The choice is on the title screen and is
+  remembered. A URL can override it for one visit: `?q=low` or `?q=high`.
+- Everything is drawn in the browser, with no image or model files: asphalt
+  with worn markings, raised pavement markers and rumble strips, W-beam
+  guardrail on posts, F-shape concrete barriers on the bridge and Skyway,
+  drums at rail gaps, reflector posts on the no-rail levels, and road signs
+  in MUTCD shapes and colours (curve warnings and chevrons placed from the
+  road's own curvature, speed limits, mile markers, No Texting While Driving).
+- Gate codes appear on amber LED message boards on steel truss gantries, with
+  a cantilever LED sign 170 m before each gate.
+
 ## Levels
 
 1. Sunset Cliffs: two lanes, a cliff wall and a guardrail, sharks below
@@ -74,8 +89,8 @@ pop-ups), airbag (saves you from one fall) and cash.
 ## Files
 
 Everything is in `index.html`: HTML, CSS and the game code. It loads three.js
-0.170.0 from cdn.jsdelivr.net and the Oswald and Rubik Dirt fonts from Google
-Fonts, so it needs an internet connection. Sounds and music are synthesized in
+0.170.0 from cdn.jsdelivr.net and the Oswald, Overpass and Rubik Dirt fonts from
+Google Fonts, so it needs an internet connection. Sounds and music are synthesized in
 the browser; the carols are public-domain tunes (Jingle Bells, Deck the Halls,
 We Wish You a Merry Christmas). Best score, difficulty and unlocked levels are
 kept in the browser's local storage.
