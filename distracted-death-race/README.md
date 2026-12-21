@@ -55,6 +55,18 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
   road's own curvature, speed limits, mile markers, No Texting While Driving).
 - Gate codes appear on amber LED message boards on steel truss gantries, with
   a cantilever LED sign 170 m before each gate.
+- The world around the road: moving clouds per level, reflective rippling
+  water on the shark and gator levels, hills beyond the creature zone with
+  rocks, shrubs and grass scattered on them, and bald cypress in the swamp.
+- Photo-scanned textures from Poly Haven (CC0) on the road, cliff, concrete
+  and ground: Asphalt 02, Cliff Side, Dirty Concrete, Dry Ground Rocks, Dry
+  Ground 01, Cracked Red Ground, Coast Sand Rocks 02 and Brown Mud 02. If they
+  fail to load, the game keeps its drawn textures.
+- The car interior (dash, gauge pod, vents, woodgrain, pillars, visors,
+  mirror, doors, bench seat, floor, hood and hood ornament) was modelled in
+  3ds Max by `ddr_car_interior.py`, exported as glTF and stored as embedded
+  glTF in `car.json` (the Claude artifact viewer does not serve `.glb`). If it
+  fails to load, the game keeps its box-built cabin.
 
 ## Levels
 
@@ -88,7 +100,16 @@ pop-ups), airbag (saves you from one fall) and cash.
 
 ## Files
 
-Everything is in `index.html`: HTML, CSS and the game code. It loads three.js
+- `index.html`: HTML, CSS and the game code.
+- `car.json`: the car interior model (glTF with embedded data).
+- `tex/`: photo textures as WebP (colour, normal and roughness for each).
+- `ddr_car_interior.py`: the 3ds Max script that builds and exports the
+  interior. Run it in 3ds Max 2027 (Python); it writes `car_interior.glb` and a
+  `.max` file to `Documents\DDR-assets`. The game file was then compressed with
+  glTF-Transform (`optimize --compress quantize --palette false`) and converted
+  to embedded glTF.
+
+The page loads three.js
 0.170.0 from cdn.jsdelivr.net and the Oswald, Overpass and Rubik Dirt fonts from
 Google Fonts, so it needs an internet connection. Sounds and music are synthesized in
 the browser; the carols are public-domain tunes (Jingle Bells, Deck the Halls,
