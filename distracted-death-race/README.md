@@ -47,10 +47,10 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
   *Fast (Quest/phone)* turns shadows off and lowers resolution; Quest and
   phones pick it automatically. The choice is on the title screen and is
   remembered. A URL can override it for one visit: `?q=low` or `?q=high`.
-- Most of the road is drawn in the browser: asphalt
-  with worn markings, raised pavement markers and rumble strips, W-beam
-  guardrail on posts, F-shape concrete barriers on the bridge and Skyway,
-  drums at rail gaps, reflector posts on the no-rail levels, and road signs
+- Most of the road is drawn in the browser: asphalt with worn markings,
+  raised pavement markers and rumble strips, W-beam guardrail on posts, F-shape
+  concrete barriers on the bridge and Skyway, reflector posts on the no-rail
+  levels, and road signs
   in MUTCD shapes and colours (curve warnings and chevrons placed from the
   road's own curvature, speed limits, mile markers, No Texting While Driving).
 - Gate codes appear on amber LED message boards on steel truss gantries, with
