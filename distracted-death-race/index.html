@@ -306,11 +306,10 @@ const boxG=new THREE.BoxGeometry(1,1,1);
 const pierG=new THREE.CylinderGeometry(.75,.95,1,12).translate(0,-.5,0);
 const colG=new THREE.BoxGeometry(1.8,1,1.8).translate(0,-.5,0);
 const rpmG=new THREE.BoxGeometry(.1,.022,.1).translate(0,.011,0);
-const drumG=new THREE.CylinderGeometry(.27,.3,.95,14).translate(0,.475,0);
 const RPOST=merge([part(new THREE.BoxGeometry(.15,.36,.15),0x6b5034,[.158,.62,0]),part(new THREE.BoxGeometry(.15,1.95,.008),0xa3a7a9,[.308,-.25,0]),part(new THREE.BoxGeometry(.01,1.95,.1),0xa3a7a9,[.238,-.25,0]),part(new THREE.BoxGeometry(.01,1.95,.1),0xa3a7a9,[.378,-.25,0])]);
 const DELW=merge([part(new THREE.BoxGeometry(.08,1.15,.03),0xeeeeee,[0,.575,0]),part(new THREE.BoxGeometry(.07,.2,.012),0xffffff,[0,.98,.021])]);
 const DELY=merge([part(new THREE.BoxGeometry(.08,1.15,.03),0xeeeeee,[0,.575,0]),part(new THREE.BoxGeometry(.07,.2,.012),0xffb81a,[0,.98,.021])]);
-const SHARED_GEO=new Set([boxG,pierG,colG,rpmG,drumG,RPOST,DELW,DELY]);
+const SHARED_GEO=new Set([boxG,pierG,colG,rpmG,RPOST,DELW,DELY]);
 
 // ---------- sky, mountains, floor
 const skyU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()},bot:{value:new THREE.Color()},sunC:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(.35,.1,-1).normalize()},cloud:{value:.5},time:{value:0}};
@@ -536,7 +535,7 @@ function buildChunk(i0,i1){genTo(R[i1].s+24);const list=R.slice(i0,i1+1),grp=new
   for(const r of run){const hw=r.w/2,cs=Math.cos(r.psi),sn=Math.sin(r.psi),row=[];H.forEach((h,k)=>{const j=k?nz(r.s,k)*(.18+k*.16):0,off=hw+.25+(h+.3)*.19+j,t=(k===0?.55:.8+.12*nz(r.s*.5,k+9))*(1-.25*Math.exp(-k));_c3[0]=t;_c3[1]=t*.96;_c3[2]=t*.92;row.push(wb.v(r.x-cs*off,r.y+h+(k?nz(r.s*1.7,k)*.25:0),r.z+sn*off,r.s/7,-h/7,_c3))});rr.push(row)}
   wb.grid(rr);grp.add(wb.mesh(M.cliff,true))}
  // barriers: W-beam guardrail on posts, or F-shape concrete on decks
- const posts=[],drums=[],marks=[];
+ const posts=[],marks=[];
  for(const [key,sd] of [['rl',1],['rr',-1]]){
   for(const run of runs(list,key)){const gb=new GB(),rr=[];
    for(const r of run){const i=Math.round(r.s/DS),d=runEnd(i,key,6),hw=r.w/2,cs=Math.cos(r.psi),sn=Math.sin(r.psi),row=[];
@@ -545,11 +544,8 @@ function buildChunk(i0,i1){genTo(R[i1].s+24);const list=R.slice(i0,i1+1),grp=new
      if(d>.5&&i%1===0)posts.push([r,sd,hc-.62])}
     rr.push(sd>0?row:row.reverse())}
    gb.grid(rr);grp.add(gb.mesh(deck?M.barrier:M.rail,true))}
-  // drums at the start and end of every gap on gappy levels
-  if(L.rails==='gappy')for(const r of list){const i=Math.round(r.s/DS);if(r[key])continue;const pv=R[i-1],nx=R[i+1];if((pv&&pv[key])||(nx&&nx[key]))drums.push([r,sd]);}
  }
  const pim=instances(RPOST,M.post,posts,([r,sd,dy],p,e,sc)=>{side(r,sd*(r.w/2+.22),r.y+dy,o,0);p.set(o[0],o[1],o[2]);e.set(0,r.psi+(sd>0?Math.PI:0),0);sc.set(1,1,1)},true);if(pim)grp.add(pim);
- const dim=instances(drumG,M.drum,drums,([r,sd],p,e,sc)=>{side(r,sd*(r.w/2+.38),r.y-(deck?0:.27),o,0);p.set(o[0],o[1],o[2]);e.set(0,r.s,0);sc.set(1,1,1)},true);if(dim)grp.add(dim);
  // delineator posts where there is no barrier at all
  if(L.rails==='none'){for(const r of list)if(Math.round(r.s/DS)%12===0)marks.push([r,1],[r,-1]);
   for(const [geo,sdw] of [[DELY,1],[DELW,-1]]){const im=instances(geo,M.delin,marks.filter(m=>m[1]===sdw),([r,sd],p,e,sc)=>{side(r,sd*(r.w/2+.28),r.y-.27,o,0);p.set(o[0],o[1],o[2]);e.set(0,r.psi,0);sc.set(1,1,1)});if(im)grp.add(im)}}
@@ -629,8 +625,8 @@ const BB_POLE=merge([part(new THREE.CylinderGeometry(.36,.42,1,14),0x8b8f92,[0,.
 function makeBoard(s,tex,bw=7,bh=3.5,sd){const r=roadAt(s);sd=sd??(Math.random()<.5?1:-1);if(LEVELS[r.lv].rails==='cliff')sd=-1;const grp=new THREE.Group();const o=[];side(r,sd*(r.w/2+1.4+bw/2),r.y,o,0);grp.position.set(o[0],o[1],o[2]);grp.rotation.y=r.psi+sd*.28;
  const face=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),lam({map:tex,emissive:0x2a2a2a,emissiveMap:tex,roughness:.75}));face.position.y=5+bh/2;face.userData.tex=tex;face.castShadow=HI;grp.add(face);
  const fr=new THREE.Mesh(billboardFrame(bw,bh),M.galv);fr.castShadow=HI;grp.add(fr);
- const ph=r.y-FLOOR+4.4,pole=new THREE.Mesh(BB_POLE,M.galv);pole.scale.set(1,ph,1);pole.position.set(0,4.4-ph,-.75);pole.castShadow=HI;grp.add(pole);
- scene.add(grp);boards.push({s,grp});return grp}
+ const top=5+bh*.85,ph=r.y-FLOOR+top,pole=new THREE.Mesh(BB_POLE,M.galv);pole.scale.set(1,ph,1);pole.position.set(0,top-ph,-.75);pole.castShadow=HI;grp.add(pole);
+ grp.userData.kind='bb';scene.add(grp);boards.push({s,grp});return grp}
 function makeArch(s,tex){const r=roadAt(s),hw=r.w/2,grp=new THREE.Group();grp.position.set(r.x,r.y,r.z);grp.rotation.y=r.psi;const fw=Math.max(11,2*hw+2),px=fw/2+.55;
  grp.add(gantry(r,px,6.35));
  const face=new THREE.Mesh(new THREE.PlaneGeometry(fw,fw/4),new THREE.MeshBasicMaterial({toneMapped:false,map:tex,fog:false}));face.position.set(0,6.9,.78);face.userData.tex=tex;grp.add(face);
@@ -668,7 +664,8 @@ function makeGate(s,crypt,cryptid){const r=roadAt(s),L=LEVELS[r.lv];
  const pipe=new THREE.Mesh(boxG,M.signBack);pipe.scale.set(.08,2,.08);pipe.position.set(sx,6.55,-.42);grp.add(pipe);
  const bp=new THREE.Mesh(boxG,M.drum);bp.scale.set(.82,1.4,.04);bp.position.set(sx,5,-.6);grp.add(bp);
  g.lamp=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),new THREE.MeshBasicMaterial({color:0xff2a1a,fog:false,toneMapped:false}));g.lamp.position.set(sx,5,-.24);grp.add(g.lamp);
- g.ramM=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1,14),M.steel);g.ramM.rotation.z=Math.PI/2;g.ramM.position.set(g.eject*(hw+.2),1.1,.6);grp.add(g.ramM);
+ g.ramM=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,1,12),M.signBack);g.ramM.rotation.z=Math.PI/2;g.ramM.scale.y=.5;g.ramM.position.set(g.eject*(hw-.05),1.1,.6);grp.add(g.ramM);
+ {const hs=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,1.1,14),M.pillar);hs.rotation.z=Math.PI/2;hs.position.set(g.eject*(hw+.75),1.1,.6);grp.add(hs);const pl=new THREE.Mesh(boxG,M.cab);pl.scale.set(.28,1.1+r.y-FLOOR,.28);pl.position.set(g.eject*(hw+1.15),1.1-(1.1+r.y-FLOOR)/2+.25,.6);grp.add(pl)}
  scene.add(grp);gates.push(g);
  if(s-170>L.at+30)makeAdvance(s-170,advSign(g));
  return g}

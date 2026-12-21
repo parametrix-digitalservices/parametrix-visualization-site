@@ -47,7 +47,7 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
   *Fast (Quest/phone)* turns shadows off and lowers resolution; Quest and
   phones pick it automatically. The choice is on the title screen and is
   remembered. A URL can override it for one visit: `?q=low` or `?q=high`.
-- Everything is drawn in the browser, with no image or model files: asphalt
+- Most of the road is drawn in the browser: asphalt
   with worn markings, raised pavement markers and rumble strips, W-beam
   guardrail on posts, F-shape concrete barriers on the bridge and Skyway,
   drums at rail gaps, reflector posts on the no-rail levels, and road signs
