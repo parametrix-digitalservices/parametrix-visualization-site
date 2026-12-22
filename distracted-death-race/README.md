@@ -40,11 +40,16 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
 - **Checkpoints:** after a crash, *Retry level* restarts the current level
   with your score kept. Levels you have reached can be picked on the title
   screen.
+- **Going off the road:** on five of the levels the local wildlife comes to the
+  wreck before the end card (not in the city, on the spikes or in VR).
 
 ## Graphics
 
 - *Graphics: High* (desktop default): sun shadows, sharper rendering.
-  *Fast (Quest/phone)* turns shadows off and lowers resolution; Quest and
+  It also adds a soft glow around bright things and fur on the animals, and it
+  is set to drop those extras by itself if frames get slow.
+  *Fast (Quest/phone)* turns shadows off, uses lighter creature models and
+  lowers resolution; Quest and
   phones pick it automatically. The choice is on the title screen and is
   remembered. A URL can override it for one visit: `?q=low` or `?q=high`.
 - Most of the road is drawn in the browser: asphalt with worn markings,
@@ -56,8 +61,15 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
 - Gate codes appear on amber LED message boards on steel truss gantries, with
   a cantilever LED sign 170 m before each gate.
 - The world around the road: moving clouds per level, reflective rippling
-  water on the shark and gator levels, hills beyond the creature zone with
-  rocks, shrubs and grass scattered on them, and bald cypress in the swamp.
+  water on the shark and gator levels, a baked mountain panorama
+  (`tex/mountains.webp`), hills beyond the creature zone with rocks, shrubs and
+  grass that move in the wind, acacias on the savanna, bald cypress with moss
+  in the swamp, and city blocks around the Skyway.
+- The animals, the cryptids, the cat, the dog, the city traffic and the steering
+  wheel are sculpted models in `cre/`, made with our own scripts (no third-party
+  models). Each one loads in the background while you play; until it arrives,
+  or if it fails to load, the game shows a simple stand-in. Elvis and Jimmy
+  Hoffa are recognisable by costume only and have generic faces.
 - Photo-scanned textures from Poly Haven (CC0) on the road, cliff, concrete
   and ground: Asphalt 02, Cliff Side, Dirty Concrete, Dry Ground Rocks, Dry
   Ground 01, Cracked Red Ground, Coast Sand Rocks 02 and Brown Mud 02. If they
@@ -66,7 +78,8 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
   mirror, doors, bench seat, floor, hood and hood ornament) was modelled in
   3ds Max by `ddr_car_interior.py`, exported as glTF and stored as embedded
   glTF in `car.json` (the Claude artifact viewer does not serve `.glb`). If it
-  fails to load, the game keeps its box-built cabin.
+  fails to load, the game keeps its box-built cabin. Its soft interior shading
+  is baked into `tex/car_ao.webp`.
 
 ## Levels
 
@@ -102,12 +115,17 @@ pop-ups), airbag (saves you from one fall) and cash.
 
 - `index.html`: HTML, CSS and the game code.
 - `car.json`: the car interior model (glTF with embedded data).
-- `tex/`: photo textures as WebP (colour, normal and roughness for each).
+- `tex/`: photo textures as WebP (colour, normal and roughness for each), the
+  mountain panorama and the interior shading.
+- `cre/`: the sculpted models, three files each: `NAME.json` (shape, joints and a
+  lighter version for distance), `NAME_c.webp` (colour) and `NAME_n.webp`
+  (surface detail). About 14 MB in total.
 - `ddr_car_interior.py`: the 3ds Max script that builds and exports the
   interior. Run it in 3ds Max 2027 (Python); it writes `car_interior.glb` and a
   `.max` file to `Documents\DDR-assets`. The game file was then compressed with
   glTF-Transform (`optimize --compress quantize --palette false`) and converted
-  to embedded glTF.
+  to embedded glTF. A second texture layout was added afterwards for the baked
+  shading.
 
 The page loads three.js
 0.170.0 from cdn.jsdelivr.net and the Oswald, Overpass and Rubik Dirt fonts from
