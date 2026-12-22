@@ -65,8 +65,8 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
   (`tex/mountains.webp`), hills beyond the creature zone with rocks, shrubs and
   grass that move in the wind, acacias on the savanna, bald cypress with moss
   in the swamp, and city blocks around the Skyway.
-- The animals, the cryptids, the cat, the dog, the city traffic and the steering
-  wheel are sculpted models in `cre/`, made with our own scripts (no third-party
+- The animals, the cryptids, the cat, the dog, the mosquitoes, the truck retread,
+  the city traffic and the steering wheel are sculpted models in `cre/`, made with our own scripts (no third-party
   models). Each one loads in the background while you play; until it arrives,
   or if it fails to load, the game shows a simple stand-in. Elvis and Jimmy
   Hoffa are recognisable by costume only and have generic faces.
@@ -104,9 +104,12 @@ pop-ups), airbag (saves you from one fall) and cash.
   that locks the phone if you choose *Install now*, and pop-ups such as a
   survey, cookie consent and app ratings.
 - Car: tipping coffee (tap the cup to save it, or it soaks your phone and
-  you have to wipe the screen), an exploding burrito on the windshield, killer bees,
-  an "Air Horn Hour" radio takeover, a cat on the dashboard and a dog that
-  bumps the wheel.
+  you have to wipe the screen), an "Air Horn Hour" radio takeover, a cat on the
+  dashboard and a dog that bumps the wheel.
+- Windshield (clear it with *WIPERS* on the phone): a mosquito swarm that splats
+  on the glass one bug at a time, a shredded truck tire retread, or a loose
+  sheet of bubble wrap that flies up off the road. The wipers clean only where
+  the blades pass and leave smears.
 - Cryptid checkpoints need a photo from the phone camera: Bigfoot, Yeti, a
   UFO, a giant squid, Santa (holiday edition only), a lost kite surfer, the
   Loch Ness Monster, Elvis, Jimmy Hoffa, Mothman or the Jackalope.
@@ -116,7 +119,8 @@ pop-ups), airbag (saves you from one fall) and cash.
 - `index.html`: HTML, CSS and the game code.
 - `car.json`: the car interior model (glTF with embedded data).
 - `tex/`: photo textures as WebP (colour, normal and roughness for each), the
-  mountain panorama and the interior shading.
+  mountain panorama, the interior shading and the mosquito splats
+  (`splats.webp`).
 - `cre/`: the sculpted models, three files each: `NAME.json` (shape, joints and a
   lighter version for distance), `NAME_c.webp` (colour) and `NAME_n.webp`
   (surface detail). About 14 MB in total.
