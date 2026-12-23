@@ -13,7 +13,8 @@ deployed exactly as it sits.
 | `/visualization-twin/` | Visualization Twin development, demo video and traffic-model explainer |
 | `/tdle-review/` | Password-protected draft review page for the TDLE flyover video (not linked from the site; see `tdle-review/README.md`) |
 | `/tdle-hylebos-shadow-study/` | TDLE Hylebos Creek shadow study: hourly frames for four days from the WSDOT and PTOI views, No Rail / With Rail, tablet-friendly (not linked from the site; see `tdle-hylebos-shadow-study/README.md`) |
-| `/distracted-death-race/` | Distracted Death Race, a seven-level first-person browser game about distracted driving for desktop, phone and VR; currently the holiday edition (not linked from the site; see `distracted-death-race/README.md`) |
+| `/distraction-causeway/` | Distraction Causeway, a seven-level first-person browser game about distracted driving for desktop, phone and VR; currently the holiday edition (not linked from the site; see `distraction-causeway/README.md`) |
+| `/distracted-death-race/` | Forwards to `/distraction-causeway/`, the game's new name |
 
 SnapStreets is described on the overview page; it does not have its own page yet.
 

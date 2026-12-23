@@ -1,4 +1,4 @@
-# Distracted Death Race
+# Distraction Causeway
 
 A first-person browser driving game about distracted driving. You steer a
 rusty 1987 sedan by dragging the steering wheel, and you have to use that same
@@ -6,7 +6,8 @@ hand to type gate codes into an in-car phone, unlock it, dismiss pop-ups, run
 the wipers, shoo the cat and photograph cryptids. There are seven levels, each
 starting at a checkpoint, and a finish line at the end.
 
-Not linked from the site.
+Not linked from the site. Until December 2026 the game was called Distracted
+Death Race; `/distracted-death-race/` now forwards here.
 
 ## Holiday edition
 
@@ -68,15 +69,15 @@ one visit: `?holiday=0` turns it off and `?holiday=1` turns it on.
 - The animals, the cryptids, the cat, the dog, the mosquitoes, the truck retread,
   the city traffic and the steering wheel are sculpted models in `cre/`, made with our own scripts (no third-party
   models). Each one loads in the background while you play; until it arrives,
-  or if it fails to load, the game shows a simple stand-in. Elvis and Jimmy
-  Hoffa are recognisable by costume only and have generic faces.
+  or if it fails to load, the game shows a simple stand-in. Jimmy Hoffa
+  is recognisable by costume only and has a generic face.
 - Photo-scanned textures from Poly Haven (CC0) on the road, cliff, concrete
   and ground: Asphalt 02, Cliff Side, Dirty Concrete, Dry Ground Rocks, Dry
   Ground 01, Cracked Red Ground, Coast Sand Rocks 02 and Brown Mud 02. If they
   fail to load, the game keeps its drawn textures.
 - The car interior (dash, gauge pod, vents, woodgrain, pillars, visors,
   mirror, doors, bench seat, floor, hood and hood ornament) was modelled in
-  3ds Max by `ddr_car_interior.py`, exported as glTF and stored as embedded
+  3ds Max by `car_interior.py`, exported as glTF and stored as embedded
   glTF in `car.json` (the Claude artifact viewer does not serve `.glb`). If it
   fails to load, the game keeps its box-built cabin. Its soft interior shading
   is baked into `tex/car_ao.webp`.
@@ -111,8 +112,9 @@ pop-ups), airbag (saves you from one fall) and cash.
   sheet of bubble wrap that flies up off the road. The wipers clean only where
   the blades pass and leave smears.
 - Cryptid checkpoints need a photo from the phone camera: Bigfoot, Yeti, a
-  UFO, a giant squid, Santa (holiday edition only), a lost kite surfer, the
-  Loch Ness Monster, Elvis, Jimmy Hoffa, Mothman or the Jackalope.
+  UFO, a giant squid, Santa (holiday edition only), a lost kite surfer
+  being blown across the road, the Loch Ness Monster, Jimmy Hoffa, Mothman or the
+  Jackalope.
 
 ## Files
 
@@ -124,7 +126,8 @@ pop-ups), airbag (saves you from one fall) and cash.
 - `cre/`: the sculpted models, three files each: `NAME.json` (shape, joints and a
   lighter version for distance), `NAME_c.webp` (colour) and `NAME_n.webp`
   (surface detail). About 14 MB in total.
-- `ddr_car_interior.py`: the 3ds Max script that builds and exports the
+- `preview.jpg`: the picture LinkedIn and other sites show for a shared link.
+- `car_interior.py`: the 3ds Max script that builds and exports the
   interior. Run it in 3ds Max 2027 (Python); it writes `car_interior.glb` and a
   `.max` file to `Documents\DDR-assets`. The game file was then compressed with
   glTF-Transform (`optimize --compress quantize --palette false`) and converted
