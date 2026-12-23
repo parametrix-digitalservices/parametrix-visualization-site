@@ -1,4 +1,4 @@
-# Distracted Death Race - 1987 Brougham-style interior shell for the game.
+# Distraction Causeway - 1987 Brougham-style interior shell for the game.
 # Run inside 3ds Max (Scripting > Run Script, or the MCP bridge). Builds the dash,
 # gauge binnacle, vents, woodgrain, A-pillars, header, visors, mirror, doors,
 # seat, floor, cowl, hood, fenders and hood ornament, then exports a GLB.
